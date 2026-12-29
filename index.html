@@ -1,0 +1,3032 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AP Calculus AB/BC 微积分课程学习地图：按单元整理知识点、核心公式、典型例题与易错提醒，支持学习进度追踪。">
+  <title>AP Calculus AB/BC · 微积分学习地图</title>
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <script defer src="assets/katex/katex.min.js"></script>
+  <style>
+    :root {
+      --bg: #f6f6f2;
+      --paper: #fffefb;
+      --surface: #ffffff;
+      --ink: #172033;
+      --ink-soft: #344054;
+      --muted: #697386;
+      --line: #e4e7e2;
+      --line-strong: #d5dad4;
+      --brand: #2457c5;
+      --brand-dark: #173f96;
+      --brand-soft: #edf3ff;
+      --teal: #0f766e;
+      --teal-soft: #e9f7f4;
+      --bc: #7c3aed;
+      --bc-soft: #f3edff;
+      --frq: #b54708;
+      --frq-soft: #fff4e5;
+      --danger: #ad2f3b;
+      --danger-soft: #fff1f2;
+      --success: #137a4b;
+      --success-soft: #eaf8f0;
+      --shadow-sm: 0 1px 2px rgba(23, 32, 51, .04), 0 4px 14px rgba(23, 32, 51, .035);
+      --shadow-md: 0 16px 44px rgba(23, 32, 51, .08);
+      --radius-sm: 10px;
+      --radius: 16px;
+      --radius-lg: 24px;
+      --header-h: 66px;
+      --font-sans: "Avenir Next", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", "Songti SC", "STSong", "SimSun", serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: var(--font-sans);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      background-image:
+        radial-gradient(circle at 12% 2%, rgba(36, 87, 197, .065), transparent 31rem),
+        radial-gradient(circle at 88% 12%, rgba(15, 118, 110, .055), transparent 27rem);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .22;
+      background-image:
+        linear-gradient(rgba(23, 32, 51, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(23, 32, 51, .035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, black, transparent 42%);
+      z-index: -1;
+    }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    ::selection { background: #cddcff; color: #10224e; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
+    .skip-link {
+      position: fixed;
+      top: -80px;
+      left: 16px;
+      z-index: 999;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+      border-bottom: 1px solid rgba(213, 218, 212, .8);
+      background: rgba(246, 246, 242, .86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--ink);
+      color: #fff;
+      font-family: var(--font-serif);
+      font-size: 25px;
+      line-height: 1;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14);
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.18; }
+    .brand-text strong { font-size: 14px; letter-spacing: .01em; }
+    .brand-text small { color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 14px;
+    }
+    .site-nav a {
+      padding: 7px 11px;
+      border-radius: 8px;
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background .18s ease, color .18s ease;
+    }
+    .site-nav a:hover { background: rgba(255, 255, 255, .75); color: var(--brand-dark); }
+    .header-progress {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 150px;
+    }
+    .header-progress-text { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .header-bar {
+      width: 90px;
+      height: 6px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e3e7e1;
+    }
+    .header-bar span {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--brand), var(--teal));
+      transition: width .45s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    /* Hero */
+    .hero { padding: 66px 0 34px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(310px, .65fr);
+      gap: 52px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      color: var(--brand-dark);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--brand);
+    }
+    .hero h1 {
+      max-width: 780px;
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(40px, 5.3vw, 68px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -.035em;
+      color: var(--ink);
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--brand);
+      position: relative;
+      white-space: nowrap;
+    }
+    .hero h1 em::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 4px;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(36, 87, 197, .12);
+      z-index: -1;
+    }
+    .hero-lead {
+      max-width: 690px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.85;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 11px 18px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:focus-visible { outline: 3px solid rgba(36, 87, 197, .22); outline-offset: 2px; }
+    .btn-primary { background: var(--ink); color: #fff; box-shadow: 0 8px 24px rgba(23, 32, 51, .18); }
+    .btn-primary:hover { background: #0f1729; }
+    .btn-secondary { background: rgba(255, 255, 255, .78); color: var(--ink); border-color: var(--line-strong); }
+    .btn-secondary:hover { background: #fff; }
+    .btn-quiet {
+      min-height: 34px;
+      padding: 6px 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      border-radius: 8px;
+    }
+    .btn-quiet:hover { background: #f0f2ee; color: var(--danger); }
+    .hero-note { margin: 13px 0 0; color: #8a91a0; font-size: 12px; }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 26px;
+    }
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 254, 251, .78);
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-chip b { color: var(--ink); }
+    .stat-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+    .stat-dot.bc { background: var(--bc); }
+    .stat-dot.frq { background: var(--frq); }
+
+    .progress-card {
+      position: relative;
+      overflow: hidden;
+      padding: 24px;
+      border: 1px solid rgba(213, 218, 212, .9);
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, .95), rgba(250, 251, 248, .95));
+      box-shadow: var(--shadow-md);
+    }
+    .progress-card::before {
+      content: "";
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      right: -86px;
+      top: -95px;
+      border: 1px solid rgba(36, 87, 197, .14);
+      border-radius: 50%;
+      box-shadow: 0 0 0 24px rgba(36, 87, 197, .035), 0 0 0 52px rgba(36, 87, 197, .025);
+      pointer-events: none;
+    }
+    .progress-card-top {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .progress-label { margin: 0; color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .progress-main { display: flex; align-items: center; gap: 18px; margin-top: 20px; }
+    .progress-ring {
+      --p: 0;
+      position: relative;
+      width: 94px;
+      aspect-ratio: 1;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: conic-gradient(var(--brand) calc(var(--p) * 1%), #e8ece7 0);
+      transition: background .35s ease;
+    }
+    .progress-ring::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: inherit;
+      background: #fffefb;
+      box-shadow: inset 0 0 0 1px rgba(213, 218, 212, .65);
+    }
+    .progress-ring strong {
+      position: relative;
+      font-size: 21px;
+      letter-spacing: -.04em;
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-copy strong {
+      display: block;
+      font-size: 17px;
+      line-height: 1.3;
+      letter-spacing: -.01em;
+    }
+    .progress-copy span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .next-card {
+      position: relative;
+      margin-top: 20px;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .74);
+    }
+    .next-card small { display: block; color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .next-card b { display: block; margin-top: 3px; font-size: 14px; font-weight: 600; line-height: 1.45; }
+    .next-card button {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      cursor: pointer;
+      font-size: 17px;
+    }
+    .progress-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* Shared section styles */
+    .section { padding: 38px 0; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+    .section-kicker {
+      margin: 0 0 7px;
+      color: var(--brand-dark);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -.025em;
+    }
+    .section-desc { max-width: 650px; margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 7px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 650;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+    .badge-ab { background: #eef3ee; color: #3f5848; }
+    .badge-bc { background: var(--bc-soft); color: var(--bc); }
+    .badge-frq { background: var(--frq-soft); color: var(--frq); }
+    .badge-neutral { background: #f1f3f0; color: var(--muted); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+
+    /* Course map */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .course-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 254, 251, .86);
+      box-shadow: var(--shadow-sm);
+      text-align: left;
+      cursor: pointer;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .course-card:hover {
+      transform: translateY(-2px);
+      border-color: #cbd2cb;
+      box-shadow: 0 12px 30px rgba(23, 32, 51, .075);
+    }
+    .course-card:focus-visible { outline: 3px solid rgba(36, 87, 197, .2); outline-offset: 2px; }
+    .course-num {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--unit-soft, var(--brand-soft));
+      color: var(--unit-color, var(--brand-dark));
+      font-family: var(--font-serif);
+      font-size: 22px;
+      line-height: 1;
+      font-weight: 700;
+    }
+    .course-main { min-width: 0; }
+    .course-main strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 680;
+      line-height: 1.35;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .course-main span {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 12px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .course-meta { text-align: right; }
+    .weight {
+      display: block;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .course-tags { display: flex; justify-content: flex-end; gap: 4px; margin-top: 5px; }
+    .course-progress {
+      grid-column: 2 / -1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: -2px;
+    }
+    .mini-bar { flex: 1; height: 4px; border-radius: 999px; background: #ebeee9; overflow: hidden; }
+    .mini-bar span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--unit-color, var(--brand)); transition: width .4s ease; }
+    .course-progress small { min-width: 38px; color: var(--muted); font-size: 10px; text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* Toolbar */
+    .syllabus-head { margin-top: 22px; }
+    .toolbar {
+      position: sticky;
+      top: calc(var(--header-h) + 8px);
+      z-index: 70;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 22px;
+      padding: 10px;
+      border: 1px solid rgba(213, 218, 212, .9);
+      border-radius: 14px;
+      background: rgba(250, 251, 247, .92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-sm);
+    }
+    .search-box {
+      position: relative;
+      flex: 1 1 240px;
+      min-width: 180px;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      transform: translateY(-50%);
+      color: #8a91a0;
+      pointer-events: none;
+    }
+    .search-box input {
+      width: 100%;
+      height: 38px;
+      padding: 8px 34px 8px 36px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      outline: 0;
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+      transition: border-color .16s ease, box-shadow .16s ease;
+    }
+    .search-box input:focus { border-color: #9bb7f3; box-shadow: 0 0 0 3px rgba(36, 87, 197, .1); }
+    .search-box input::placeholder { color: #9aa1ae; }
+    .search-box input::-webkit-search-cancel-button { cursor: pointer; }
+    .filter-group { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
+    .filter-btn {
+      min-height: 30px;
+      padding: 5px 10px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-btn:hover { background: #f2f4f0; color: var(--ink); }
+    .filter-btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+    .toolbar-right { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 6px 9px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .icon-btn:hover { background: #f0f2ee; color: var(--ink); }
+    .result-count { color: var(--muted); font-size: 11px; white-space: nowrap; }
+
+    /* Syllabus layout */
+    .syllabus-layout {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      gap: 34px;
+      align-items: start;
+    }
+    .unit-nav {
+      position: sticky;
+      top: calc(var(--header-h) + 74px);
+      max-height: calc(100vh - var(--header-h) - 90px);
+      overflow: auto;
+      padding-right: 6px;
+      scrollbar-width: thin;
+    }
+    .unit-nav-title {
+      margin: 0 0 9px;
+      padding: 0 8px;
+      color: #8b929f;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .unit-nav a {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      gap: 7px;
+      align-items: center;
+      padding: 7px 8px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 12px;
+      transition: background .16s ease, color .16s ease;
+    }
+    .unit-nav a:hover { background: rgba(255, 255, 255, .8); color: var(--ink); }
+    .unit-nav a.active { background: #fff; color: var(--ink); box-shadow: inset 2px 0 0 var(--unit-color, var(--brand)); }
+    .nav-num { color: var(--unit-color, var(--muted)); font-family: var(--mono); font-size: 10px; }
+    .nav-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .nav-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--unit-color, var(--brand)); opacity: .65; }
+    .nav-divider { height: 1px; margin: 9px 8px; background: var(--line); }
+
+    /* Units */
+    .unit-section { margin-bottom: 38px; scroll-margin-top: 154px; }
+    .unit-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--unit-color, var(--brand));
+      border-radius: var(--radius) var(--radius) 12px 12px;
+      background: linear-gradient(120deg, rgba(255, 255, 255, .94), rgba(250, 251, 247, .9));
+    }
+    .unit-head-num {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--unit-soft, var(--brand-soft));
+      color: var(--unit-color, var(--brand-dark));
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+    }
+    .unit-head-main { flex: 1; min-width: 0; }
+    .unit-head-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; }
+    .unit-head h2 {
+      margin: 5px 0 0;
+      font-family: var(--font-serif);
+      font-size: clamp(21px, 2.2vw, 27px);
+      font-weight: 600;
+      line-height: 1.24;
+      letter-spacing: -.02em;
+    }
+    .unit-head h2 small { display: block; margin-top: 3px; color: var(--muted); font-family: var(--font-sans); font-size: 12px; font-weight: 500; letter-spacing: 0; }
+    .unit-goal { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .unit-head-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .unit-percent {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .unit-percent i { width: 6px; height: 6px; border-radius: 50%; background: var(--unit-color, var(--brand)); }
+    .unit-controls { display: flex; align-items: center; gap: 4px; }
+    .unit-controls button {
+      padding: 5px 8px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 10px;
+      cursor: pointer;
+    }
+    .unit-controls button:hover { color: var(--ink); border-color: var(--line-strong); }
+    .kp-list { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+    .kp-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      transition: border-color .18s ease, box-shadow .18s ease, opacity .18s ease;
+    }
+    .kp-card:hover { border-color: #cfd5ce; box-shadow: 0 9px 24px rgba(23, 32, 51, .055); }
+    .kp-card.completed { border-color: #c6e3d2; background: linear-gradient(90deg, #fbfefc, #fff 110px); }
+    .kp-card.completed .kp-check { background: var(--success); border-color: var(--success); color: #fff; }
+    .kp-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 58px;
+      padding: 10px 14px;
+    }
+    .kp-check {
+      position: relative;
+      flex: none;
+      width: 22px;
+      height: 22px;
+      border: 1.5px solid #c9d0c9;
+      border-radius: 7px;
+      background: #fff;
+      color: transparent;
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .kp-check svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 2.4; fill: none; }
+    .kp-check:hover { border-color: #9ab0d8; }
+    .kp-check input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .kp-toggle {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      padding: 5px 0;
+      border: 0;
+      background: none;
+      text-align: left;
+      cursor: pointer;
+    }
+    .kp-toggle:focus-visible { outline: 3px solid rgba(36, 87, 197, .16); outline-offset: 3px; border-radius: 6px; }
+    .kp-index {
+      flex: none;
+      color: #9aa1ae;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .02em;
+    }
+    .kp-title {
+      flex: 1;
+      min-width: 0;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 620;
+      line-height: 1.45;
+    }
+    .kp-card.completed .kp-title { color: #2c5f47; }
+    .kp-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+    .chev {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      color: #8e96a3;
+      transition: transform .23s ease;
+    }
+    .kp-card.open .chev { transform: rotate(180deg); }
+    .kp-body {
+      padding: 0 16px 17px 47px;
+      border-top: 1px solid #f0f2ee;
+      animation: reveal .22s ease both;
+    }
+    @keyframes reveal { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: translateY(0); } }
+    .kp-summary {
+      margin: 14px 0 0;
+      color: var(--ink-soft);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+    .kp-panels { display: grid; grid-template-columns: 1.1fr .9fr; gap: 10px; margin-top: 12px; align-items: start; }
+    .panel {
+      min-width: 0;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fbfcf9;
+    }
+    .panel.formula-panel { border-color: #dbe5fa; background: #f7f9ff; }
+    .panel.example-panel { border-color: #d7e9dd; background: #f7fcf9; }
+    .panel.pitfall-panel { border-color: #f3d5d8; background: #fff8f8; grid-column: 1 / -1; }
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .panel-title::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--panel-accent, #94a3b8);
+    }
+    .formula-panel .panel-title { --panel-accent: var(--brand); }
+    .example-panel .panel-title { --panel-accent: var(--teal); }
+    .pitfall-panel .panel-title { --panel-accent: var(--danger); }
+    .formula-row + .formula-row { margin-top: 9px; padding-top: 9px; border-top: 1px solid rgba(36, 87, 197, .1); }
+    .formula-label { display: block; margin-bottom: 2px; color: #7483a2; font-size: 10px; }
+    .math {
+      display: block;
+      min-height: 1.4em;
+      overflow-x: auto;
+      overflow-y: hidden;
+      color: #17224a;
+      font-size: 1.02em;
+      line-height: 1.55;
+      scrollbar-width: thin;
+      padding-bottom: 1px;
+    }
+    .math-raw { font-family: var(--font-mono); font-size: 12px; white-space: pre-wrap; word-break: break-word; color: #41557e; }
+    .panel p { margin: 0; color: var(--ink-soft); font-size: 12.5px; line-height: 1.68; }
+    .panel p + p { margin-top: 6px; }
+    .example-tex { margin-top: 7px; }
+    .pitfall-text { color: #7f3038 !important; }
+    .pitfall-text strong { color: var(--danger); }
+    .toolbox-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 9px; }
+    .test-card {
+      padding: 9px 10px;
+      border: 1px solid #dfe8fb;
+      border-radius: 8px;
+      background: #fff;
+    }
+    .test-card strong { display: block; color: #274070; font-size: 11.5px; }
+    .test-card span { display: block; margin-top: 2px; color: #65738a; font-size: 10.5px; line-height: 1.55; }
+
+    /* Empty state */
+    .empty-state {
+      display: none;
+      padding: 42px 24px;
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .52);
+      text-align: center;
+    }
+    .empty-state.show { display: block; }
+    .empty-state strong { display: block; font-family: var(--font-serif); font-size: 21px; }
+    .empty-state p { margin: 7px 0 0; color: var(--muted); font-size: 13px; }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 46px;
+      padding: 30px 0 38px;
+      border-top: 1px solid var(--line);
+    }
+    .footer-inner { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+    .footer-inner p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .footer-inner p + p { margin-top: 5px; }
+    .footer-mark { color: var(--ink); font-family: var(--font-serif); font-size: 16px; }
+
+    .to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 90;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .92);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .to-top.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .to-top:hover { background: #fff; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      z-index: 200;
+      padding: 9px 14px;
+      border-radius: 9px;
+      background: rgba(23, 32, 51, .94);
+      color: #fff;
+      font-size: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+      transform: translate(-50%, 14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .kp-card.pulse { animation: cardPulse .9s ease; }
+    @keyframes cardPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(36, 87, 197, 0); }
+      35% { box-shadow: 0 0 0 4px rgba(36, 87, 197, .16), 0 14px 34px rgba(36, 87, 197, .12); }
+    }
+
+    /* Fixed bilingual display: Chinese + English */
+    .lang-en { display: block; margin-top: 4px; font-size: .88em; color: var(--muted); line-height: 1.55; }
+    .lang-en.lang-secondary { font-size: .58em; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-top: 5px; }
+    .lang-inline .lang-en { display: inline; margin-left: 6px; font-size: .88em; color: var(--muted); }
+    .lang-inline .lang-en::before { content: "/ "; opacity: .65; }
+    .author-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding: 5px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 254, 251, .85);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .author-chip b { color: var(--ink); font-weight: 700; }
+    .hero-title-en {
+      display: block;
+      margin-top: 14px;
+      font-family: var(--font-sans);
+      font-size: clamp(22px, 2.7vw, 34px);
+      font-weight: 650;
+      line-height: 1.25;
+      letter-spacing: -.02em;
+      color: var(--ink-soft);
+    }
+    .hero-lead-en { display: block; margin-top: 10px; }
+    .section-title-en {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+    .i18n-sep { color: var(--muted); font-size: .88em; font-weight: 500; }
+    .bi-en { display: block; margin-top: 4px; font-size: .88em; color: var(--muted); line-height: 1.55; }
+    .kp-title .bi-en { font-weight: 500; }
+    .pitfall-panel .bi-en { color: #7f3038; }
+
+    /* Responsive */
+    @media (max-width: 1000px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      .progress-card { max-width: 520px; }
+      .syllabus-layout { grid-template-columns: 190px minmax(0, 1fr); gap: 22px; }
+      .course-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      :root { --header-h: 60px; }
+      .wrap { width: min(100% - 30px, 740px); }
+      .site-nav { display: none; }
+      .header-progress { margin-left: auto; }
+      .hero { padding-top: 44px; }
+      .hero h1 { font-size: clamp(38px, 11vw, 56px); }
+      .section-head { display: block; }
+      .legend { margin-top: 12px; }
+      .syllabus-layout { display: block; }
+      .unit-nav { display: none; }
+      .toolbar { top: calc(var(--header-h) + 4px); }
+      .unit-head { gap: 12px; padding: 16px; }
+      .unit-head-num { width: 40px; height: 40px; font-size: 18px; }
+      .unit-head-side { display: none; }
+      .kp-body { padding-left: 16px; }
+      .kp-panels { grid-template-columns: 1fr; }
+      .panel.pitfall-panel { grid-column: auto; }
+    }
+    @media (max-width: 580px) {
+      .wrap { width: calc(100% - 22px); }
+      .brand-text small { display: none; }
+      .header-progress { min-width: 0; gap: 7px; }
+      .header-bar { width: 42px; }
+      .header-progress-text { display: none; }
+      .brand-text strong { font-size: 12px; }
+      .hero { padding: 36px 0 22px; }
+      .hero-lead { font-size: 14px; }
+      .hero-actions .btn { width: 100%; }
+      .progress-card { padding: 19px; }
+      .progress-main { gap: 14px; }
+      .progress-ring { width: 82px; }
+      .hero-stats { gap: 6px; }
+      .stat-chip { padding: 5px 9px; font-size: 11px; }
+      .section { padding: 28px 0; }
+      .course-card { grid-template-columns: 46px minmax(0, 1fr); gap: 10px; padding: 13px; }
+      .course-num { width: 46px; height: 46px; border-radius: 12px; }
+      .course-meta { grid-column: 2; display: flex; align-items: center; gap: 8px; text-align: left; }
+      .course-tags { margin-top: 0; justify-content: flex-start; }
+      .course-progress { grid-column: 1 / -1; }
+      .toolbar { padding: 8px; gap: 7px; }
+      .search-box { flex-basis: 100%; }
+      .filter-group { flex: 1; }
+      .filter-btn { flex: 1; padding-inline: 6px; font-size: 11px; }
+      .toolbar-right { width: 100%; justify-content: space-between; }
+      .unit-head { padding: 14px; }
+      .unit-head h2 { font-size: 19px; }
+      .kp-head { padding: 9px 11px; gap: 8px; min-height: 56px; }
+      .kp-title { font-size: 13px; }
+      .kp-index, .kp-tags { display: none; }
+      .kp-body { padding: 0 11px 13px; }
+      .toolbox-grid { grid-template-columns: 1fr; }
+      .footer-inner { display: block; }
+      .to-top { right: 14px; bottom: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+    }
+    @media print {
+      body::before, .site-header, .hero-actions, .toolbar, .unit-nav, .to-top, .toast, .footer-inner p:last-child { display: none !important; }
+      body { background: #fff; }
+      .wrap { width: 100%; }
+      .hero { padding: 0 0 15px; }
+      .hero-grid { display: block; }
+      .progress-card { box-shadow: none; }
+      .kp-card { break-inside: avoid; box-shadow: none; }
+      .kp-body[hidden] { display: none !important; }
+      .course-card { break-inside: avoid; }
+      .unit-section { break-before: auto; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="返回页面顶部">
+        <span class="brand-mark" aria-hidden="true">∫</span>
+        <span class="brand-text">
+          <strong>AP Calculus 学习地图</strong>
+          <small>AB / BC Study Atlas</small>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航 / Main navigation">
+        <a href="#overview"><span class="lang-inline"><span class="lang-zh">课程总览</span><span class="lang-en">Overview</span></span></a>
+        <a href="#syllabus"><span class="lang-inline"><span class="lang-zh">分单元学习</span><span class="lang-en">Units</span></span></a>
+      </nav>
+      <div class="header-progress" aria-label="总体学习进度 / Overall progress">
+        <div class="header-bar" aria-hidden="true"><span id="headerProgressBar"></span></div>
+        <span class="header-progress-text" id="headerProgressText">0 / 64</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">AP Calculus AB / BC · Course Atlas</p>
+          <div class="hero-zh">
+            <h1>把微积分，<br>学成一张<em>清晰的地图</em>。</h1>
+          </div>
+          <div class="hero-title-en">A Clear Map for<br>AP Calculus.</div>
+          <p class="hero-lead hero-lead-zh">
+            从极限到无穷级数，按 10 个单元逐点推进。每个知识点都配有核心公式、典型例题和易错提醒；勾选复选框即可记录进度，页面会自动保存。
+          </p>
+          <p class="hero-lead hero-lead-en">
+            From limits to infinite series, move through 10 units step by step. Every topic includes core formulas, a worked example, and a common pitfall. Check off what you have mastered and your progress is saved automatically.
+          </p>
+          <div class="author-chip">
+            <span class="lang-inline"><span class="lang-zh">作者</span><span class="lang-en">Author</span></span>
+            <b>Mr. Li Bin</b>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="continueBtn" type="button">
+              <span class="lang-inline"><span class="lang-zh">继续上次进度</span><span class="lang-en">Continue Progress</span></span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <a class="btn btn-secondary" href="#syllabus"><span class="lang-inline"><span class="lang-zh">开始逐点学习</span><span class="lang-en">Start Learning</span></span></a>
+          </div>
+          <p class="hero-note"><span class="lang-zh">学习进度只保存在当前浏览器的本地存储中，不会上传到服务器。</span><span class="lang-en">Progress is stored locally in this browser only and is never uploaded.</span></p>
+          <div class="hero-stats" aria-label="课程数据 / Course data">
+            <span class="stat-chip"><i class="stat-dot"></i><b>10</b> <span class="lang-inline"><span class="lang-zh">个单元</span><span class="lang-en">units</span></span></span>
+            <span class="stat-chip"><i class="stat-dot bc"></i><b id="bcStatCount">22</b> <span class="lang-inline"><span class="lang-zh">个 BC 专属点</span><span class="lang-en">BC-only topics</span></span></span>
+            <span class="stat-chip"><i class="stat-dot frq"></i><b id="frqStatCount">0</b> <span class="lang-inline"><span class="lang-zh">个 FRQ 高频点</span><span class="lang-en">high-freq FRQ topics</span></span></span>
+            <span class="stat-chip"><b id="totalStatCount">64</b> <span class="lang-inline"><span class="lang-zh">个知识点</span><span class="lang-en">topics</span></span></span>
+          </div>
+        </div>
+
+        <aside class="progress-card" aria-labelledby="progressTitle">
+          <div class="progress-card-top">
+            <div>
+              <p class="progress-label"><span class="lang-inline"><span class="lang-zh">学习进度</span><span class="lang-en">Learning Progress</span></span></p>
+              <h2 class="progress-copy" id="progressTitle" style="margin:0;font-size:16px;"><span class="lang-inline"><span class="lang-zh">你的学习进度</span><span class="lang-en">Your Learning Progress</span></span></h2>
+            </div>
+            <button class="btn-quiet" id="resetBtn" type="button" title="清除本机学习记录 / Reset local progress"><span class="lang-inline"><span class="lang-zh">重置</span><span class="lang-en">Reset</span></span></button>
+          </div>
+          <div class="progress-main">
+            <div class="progress-ring" id="progressRing" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="总体学习进度">
+              <strong id="progressPercent">0%</strong>
+            </div>
+            <div class="progress-copy">
+              <strong id="progressDone">已完成 0 / 64</strong>
+              <span id="progressHint">从 Unit 1 开始，先建立极限的直觉。</span>
+            </div>
+          </div>
+          <div class="next-card" id="nextCard">
+            <small><span class="lang-inline"><span class="lang-zh">下一项</span><span class="lang-en">Next up</span></span></small>
+            <b id="nextCardTitle">Unit 1 · 瞬时变化率与极限的概念</b>
+            <button id="nextCardBtn" type="button" aria-label="前往下一个知识点">→</button>
+          </div>
+          <div class="progress-foot">
+            <span id="progressUnitCount">已完成 0 个单元</span>
+            <span><span class="lang-inline"><span class="lang-zh">自动保存</span><span class="lang-en">Auto-saved</span></span></span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="overview">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Course overview</p>
+            <h2 class="section-title">课程总览<span class="section-title-en">Course Overview</span></h2>
+            <p class="section-desc"><span class="lang-zh">按考试权重与难度标记组织学习顺序。点击任意单元卡片，可直接跳转到对应知识点。</span><span class="lang-en">Organized by exam weight and difficulty. Click any unit card to jump directly to its topics.</span></p>
+          </div>
+          <div class="legend" aria-label="图例">
+            <span class="badge badge-ab"><span class="lang-inline"><span class="lang-zh">AB / BC 共同</span><span class="lang-en">AB / BC Shared</span></span></span>
+            <span class="badge badge-bc"><span class="lang-inline"><span class="lang-zh">BC 专属</span><span class="lang-en">BC Only</span></span></span>
+            <span class="badge badge-frq"><span class="lang-inline"><span class="lang-zh">FRQ 高频</span><span class="lang-en">High-Freq FRQ</span></span></span>
+          </div>
+        </div>
+        <div class="course-grid" id="courseGrid"></div>
+
+      </div>
+    </section>
+
+    <section class="section syllabus-head" id="syllabus">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Unit by unit</p>
+            <h2 class="section-title">分单元教学大纲<span class="section-title-en">Unit-by-Unit Syllabus</span></h2>
+            <p class="section-desc"><span class="lang-zh">每个知识点都是一张折叠卡片。展开后查看核心公式、典型例题与易错提醒，勾选左侧复选框记录完成状态。</span><span class="lang-en">Each topic is a collapsible card with core formulas, a worked example, and a common pitfall. Tick the checkbox to track completion.</span></p>
+          </div>
+          <div class="legend" aria-label="筛选提示">
+            <span class="badge badge-neutral"><span class="lang-inline"><span class="lang-zh">进度自动保存</span><span class="lang-en">Auto-saved Progress</span></span></span>
+            <span class="badge badge-neutral"><span class="lang-inline"><span class="lang-zh">支持 LaTeX 公式</span><span class="lang-en">LaTeX Formulas</span></span></span>
+          </div>
+        </div>
+
+        <div class="toolbar" role="search" aria-label="知识点筛选">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="searchInput" type="search" placeholder="搜索知识点 / Search topics, formulas, pitfalls…" autocomplete="off">
+          </label>
+          <div class="filter-group" role="group" aria-label="按标签筛选">
+            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true"><span class="lang-inline"><span class="lang-zh">全部</span><span class="lang-en">All</span></span></button>
+            <button class="filter-btn" type="button" data-filter="bc" aria-pressed="false"><span class="lang-inline"><span class="lang-zh">仅 BC 专属</span><span class="lang-en">BC Only</span></span></button>
+            <button class="filter-btn" type="button" data-filter="frq" aria-pressed="false"><span class="lang-inline"><span class="lang-zh">高频 FRQ</span><span class="lang-en">High-Freq FRQ</span></span></button>
+          </div>
+          <div class="toolbar-right">
+            <span class="result-count" id="resultCount">64 个知识点</span>
+            <button class="icon-btn" id="expandAllBtn" type="button" aria-pressed="false"><span class="lang-inline"><span class="lang-zh">展开全部</span><span class="lang-en">Expand All</span></span></button>
+          </div>
+        </div>
+
+        <div class="syllabus-layout">
+          <nav class="unit-nav" id="unitNav" aria-label="单元导航"></nav>
+          <div id="unitsContainer"></div>
+        </div>
+        <div class="empty-state" id="emptyState">
+          <strong><span class="lang-zh">没有找到匹配的知识点</span><span class="lang-en">No matching topics found</span></strong>
+          <p><span class="lang-zh">试试更短的关键词，或者切换到“全部”筛选。</span><span class="lang-en">Try a shorter keyword or switch back to the All filter.</span></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-mark">∫ AP Calculus Study Atlas</p>
+        <p><span class="lang-zh">作者：<b>Mr. Li Bin</b> · 课程提纲整理自 AP Calculus AB/BC 核心主题，例题为教学演示；具体考试要求以官方课程说明为准。</span><span class="lang-en">Author: <b>Mr. Li Bin</b> · Built from AP Calculus AB/BC core topics; examples are for teaching practice. Official course descriptions govern exam requirements.</span></p>
+      </div>
+      <p><span class="lang-zh">公式排版：KaTeX · 进度存储：浏览器本地<br>可直接用浏览器打开本页面，无需安装任何软件。</span><span class="lang-en">Typeset with KaTeX · Progress stored locally<br>Open this file directly in any browser; no installation needed.</span></p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const T = String.raw;
+
+    const COURSE = [
+      {
+        id: 'unit-1', num: 1, en: 'Limits and Continuity', zh: '极限与连续性',
+        weight: '4%–7%', focus: '基础概念', color: '#0f766e', soft: '#e9f7f4',
+        bc: false, frq: false,
+        goal: '建立“趋近”的直觉，掌握代数求极限与连续性判定。',
+        points: [
+          {
+            id: '1-1', title: '瞬时变化率与极限的概念', kind: '概念', bc: false, frq: false,
+            summary: `先用图像、表格和记号建立“越来越接近”的直觉。极限看的是函数值趋近什么，而不是该点是否已有定义。`,
+            core: [
+              { label: '极限记号', tex: T`\lim_{x\to a} f(x)=L` },
+              { label: '双侧极限存在', tex: T`\lim_{x\to a^-} f(x)=\lim_{x\to a^+} f(x)=L` }
+            ],
+            example: `对 f(x)=\u0028x²−1\u0029/(x−1)，取 x=0.9、0.99、1.01 时函数值分别趋近 2，因此极限为 2。`,
+            exampleTex: T`\lim_{x\to 1}\frac{x^2-1}{x-1}=2`,
+            pitfall: `函数在该点是否有定义，与极限是否存在无关；不要一上来就把 x=a 代入。`
+          },
+          {
+            id: '1-2', title: '极限四则运算与代数化简', kind: '计算', bc: false, frq: false,
+            summary: `先尝试直接代入；遇到 0/0 型未定式时，再用因式分解、有理化或通分化简。`,
+            core: [
+              { label: '有理化示例', tex: T`\frac{\sqrt{x+h}-\sqrt{x}}{h}\cdot\frac{\sqrt{x+h}+\sqrt{x}}{\sqrt{x+h}+\sqrt{x}}` },
+              { label: '约去公因子', tex: T`\lim_{x\to 3}\frac{(x-3)(x+3)}{x-3}=6` }
+            ],
+            example: `求极限时先检查代入结果；若得到 0/0，优先寻找可约去的公因子。`,
+            exampleTex: T`\lim_{x\to 3}\frac{x^2-9}{x-3}=6`,
+            pitfall: `分母趋于 0 不代表极限不存在；0/0 是未定式，需要化简后再判断。`
+          },
+          {
+            id: '1-3', title: '夹逼定理与两个重要极限', kind: '定理', bc: false, frq: false,
+            summary: `当一个函数被两个极限相同的函数“夹住”时，它的极限也被确定。两个重要极限常用于三角函数的极限。`,
+            core: [
+              { label: '夹逼定理', tex: T`g(x)\le f(x)\le h(x),\quad \lim g=\lim h=L \;\Rightarrow\; \lim f=L` },
+              { label: '重要极限', tex: T`\lim_{x\to 0}\frac{\sin x}{x}=1,\qquad \lim_{x\to 0}\frac{1-\cos x}{x}=0` }
+            ],
+            example: `因为 −x² ≤ x² sin(1/x) ≤ x²，而两端都趋于 0，所以原式极限为 0。`,
+            exampleTex: T`\lim_{x\to 0}x^2\sin\frac{1}{x}=0`,
+            pitfall: `两个重要极限必须匹配“变量趋于 0”的结构；sin(3x)/x 要先配成 3·sin(3x)/(3x)。`
+          },
+          {
+            id: '1-4', title: '连续性三条件与间断点分类', kind: '概念', bc: false, frq: true,
+            summary: `连续需要同时满足三个条件。间断点可按左右极限是否存在的问题分为可去、跳跃和无穷间断点。`,
+            core: [
+              { label: '连续三条件', tex: T`f(a)\ \text{有定义};\quad \lim_{x\to a}f(x)\ \text{存在};\quad \lim_{x\to a}f(x)=f(a)` },
+              { label: '可去间断点', tex: T`\lim_{x\to a}f(x)\ \text{存在，但}\ f(a)\ \text{未定义或不等}` }
+            ],
+            example: `f(x)=(x²−1)/(x−1) 在 x=1 处无定义，但极限为 2，因此 x=1 是可去间断点。`,
+            pitfall: `可去间断点只需补上定义即可连续；跳跃间断点左右极限存在但不相等；垂直渐近线对应无穷间断。`
+          },
+          {
+            id: '1-5', title: '无穷极限与水平/垂直渐近线', kind: '图像', bc: false, frq: false,
+            summary: `无穷极限描述函数值无限增大或减小；它对应图像的垂直渐近线。自变量趋于无穷时的极限对应水平渐近线。`,
+            core: [
+              { label: '垂直渐近线', tex: T`x=a\ \text{是 VA，若}\ \lim_{x\to a}f(x)=\pm\infty` },
+              { label: '水平渐近线', tex: T`y=L\ \text{是 HA，若}\ \lim_{x\to \pm\infty}f(x)=L` }
+            ],
+            example: `f(x)=(3x²+1)/(x²−4) 的水平渐近线为 y=3，垂直渐近线为 x=2 与 x=−2。`,
+            pitfall: `水平渐近线最多两条（左右可能不同）；垂直渐近线写成 x=常数，不是 y=常数。`
+          },
+          {
+            id: '1-6', title: '介值定理 IVT', kind: '定理', bc: false, frq: true,
+            summary: `连续函数在闭区间上从 f(a) 走到 f(b) 时，会经过两者之间的每一个值。它是证明方程有根的核心工具。`,
+            core: [
+              { label: 'IVT', tex: T`f\ \text{在}\ [a,b]\ \text{连续，且}\ N\ \text{介于}\ f(a),f(b)\ \text{之间}\ \Rightarrow\ \exists c\in(a,b),\ f(c)=N` }
+            ],
+            example: `f(x)=x³+x−1 在 [0,1] 上连续，f(0)=−1、f(1)=1，因此区间内至少存在一个根。`,
+            pitfall: `IVT 必须先声明函数在闭区间 [a,b] 上连续，否则 FRQ 会扣分；它只保证存在，不保证唯一。`
+          }
+        ]
+      },
+      {
+        id: 'unit-2', num: 2, en: 'Differentiation: Definition & Properties', zh: '导数定义与基本求导',
+        weight: '4%–7%', focus: '计算基石', color: '#2563eb', soft: '#edf3ff',
+        bc: false, frq: false,
+        goal: '理解导数的几何意义，熟练掌握基本求导公式。',
+        points: [
+          {
+            id: '2-1', title: '平均变化率与瞬时变化率', kind: '概念', bc: false, frq: false,
+            summary: `平均变化率是割线斜率，瞬时变化率是切线斜率。导数就是瞬时变化率的极限。`,
+            core: [
+              { label: '平均变化率 AROC', tex: T`\frac{f(b)-f(a)}{b-a}` },
+              { label: '瞬时变化率 IROC', tex: T`f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}` }
+            ],
+            example: `s(t)=t² 在 [3,5] 上的平均速度为 (25−9)/2=8；在 t=3 时的瞬时速度为 6。`,
+            pitfall: `平均变化率是区间上的割线斜率，瞬时变化率是一点的切线斜率；应用题要写清单位。`
+          },
+          {
+            id: '2-2', title: '导数的两种极限定义', kind: '定义', bc: false, frq: true,
+            summary: `两种定义分别用增量 h 和趋近点 a 表示，本质相同；FRQ 中常要求用定义求导。`,
+            core: [
+              { label: '增量形式', tex: T`f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}` },
+              { label: '一点的导数', tex: T`f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}` }
+            ],
+            example: `用定义求 f(x)=x²：分子展开后得到 2xh+h²，约去 h 后取极限得 2x。`,
+            exampleTex: T`f'(x)=\lim_{h\to 0}\frac{(x+h)^2-x^2}{h}=2x`,
+            pitfall: `两种形式都要会；分子展开后要消去 h 或 (x−a)，再取极限，不能提前令 h=0。`
+          },
+          {
+            id: '2-3', title: '可导性与连续性的关系', kind: '概念', bc: false, frq: false,
+            summary: `可导必连续，但连续不一定可导。尖点、垂直切线和间断点都是常见的不可导情形。`,
+            core: [
+              { label: '逻辑关系', tex: T`f\ \text{在}\ a\ \text{可导}\ \Rightarrow\ f\ \text{在}\ a\ \text{连续}` },
+              { label: '连续不一定可导', tex: T`f(x)=|x|\ \text{在}\ x=0\ \text{连续，但不可导}` }
+            ],
+            example: `f(x)=|x| 在 0 处左导数为 −1、右导数为 1，左右不相等，因此不可导。`,
+            pitfall: `尖点、垂直切线、间断点都不可导；答题时要说明用左右导数判断，而不能只看图像“像不像光滑”。`
+          },
+          {
+            id: '2-4', title: '基本求导法则', kind: '计算', bc: false, frq: false,
+            summary: `幂函数、指数函数、对数函数和三角函数是后续所有求导的积木，必须做到条件反射。`,
+            core: [
+              { label: '幂、指数、对数', tex: T`(x^n)'=nx^{n-1},\quad (e^x)'=e^x,\quad (a^x)'=a^x\ln a` },
+              { label: '对数与三角', tex: T`(\ln x)'=\frac1x,\quad (\sin x)'=\cos x,\quad (\cos x)'=-\sin x` }
+            ],
+            example: `f(x)=3x⁴−2eˣ+\ln x，则 f'(x)=12x³−2eˣ+1/x。`,
+            pitfall: `aˣ 的导数是 aˣ ln a，不是 aˣ；log_a x 的导数是 1/(x ln a)，不是 1/x。`
+          },
+          {
+            id: '2-5', title: '乘积法则与商法则', kind: '计算', bc: false, frq: false,
+            summary: `两个函数相乘、相除时不能分别求导再运算，必须使用乘积法则或商法则。`,
+            core: [
+              { label: '乘积法则', tex: T`(uv)'=u'v+uv'` },
+              { label: '商法则', tex: T`\left(\frac{u}{v}\right)'=\frac{u'v-uv'}{v^2}` }
+            ],
+            example: `f(x)=x²eˣ，则 f'(x)=2xeˣ+x²eˣ=xeˣ(x+2)。`,
+            pitfall: `商的导数分子是“低乘高导 − 高乘低导”，顺序不能反；分母一定要平方。`
+          }
+        ]
+      },
+      {
+        id: 'unit-3', num: 3, en: 'Differentiation: Composite, Implicit & Inverse', zh: '复合、隐函数与反函数求导',
+        weight: '4%–7%', focus: '进阶求导', color: '#7c3aed', soft: '#f3edff',
+        bc: false, frq: false,
+        goal: '攻克复杂函数的求导技巧：链式、隐函数、反函数与反三角。',
+        points: [
+          {
+            id: '3-1', title: '链式法则', kind: '计算', bc: false, frq: true,
+            summary: `复合函数求导的核心是“外层导数 × 内层导数”。每多套一层函数，就多乘一次内层导数。`,
+            core: [
+              { label: '链式法则', tex: T`\frac{d}{dx}f(g(x))=f'(g(x))\,g'(x)` },
+              { label: '三角函数链式', tex: T`\frac{d}{dx}\sin(u)=\cos(u)\frac{du}{dx}` }
+            ],
+            example: `f(x)=sin(3x²)，则 f'(x)=cos(3x²)·6x=6x cos(3x²)。`,
+            pitfall: `每次求导都要乘内层导数；多层链式法则不能漏掉最后一层。`
+          },
+          {
+            id: '3-2', title: '隐函数求导与二阶隐函数导数', kind: '计算', bc: false, frq: true,
+            summary: `方程两边同时对 x 求导，把 y 看成 x 的函数；遇到 y 的项要乘 dy/dx。`,
+            core: [
+              { label: '隐函数求导', tex: T`\frac{d}{dx}\left(x^2+y^2\right)=2x+2y\frac{dy}{dx}=0` },
+              { label: '结果', tex: T`\frac{dy}{dx}=-\frac{x}{y}` }
+            ],
+            example: `x²+y²=25，在点 (3,4) 处 dy/dx=−3/4；求二阶导时把一阶导结果再代回。`,
+            pitfall: `对 y 求导要乘 dy/dx；求二阶导时不能把 dy/dx 当常数，要把一阶导结果代入。`
+          },
+          {
+            id: '3-3', title: '反函数求导法则', kind: '定理', bc: false, frq: false,
+            summary: `反函数的导数等于原函数在对应点导数的倒数。关键是把“输出值”对应回原函数的输入值。`,
+            core: [
+              { label: '反函数求导', tex: T`\left(f^{-1}\right)'(a)=\frac{1}{f'\!\left(f^{-1}(a)\right)}` }
+            ],
+            example: `f(x)=x³+x，f(1)=2、f'(1)=4，因此 (f⁻¹)'(2)=1/4。`,
+            pitfall: `公式中的 a 是原函数的输出值；分母不能为 0，先确认对应点。`
+          },
+          {
+            id: '3-4', title: '反三角函数求导', kind: '计算', bc: false, frq: false,
+            summary: `arcsin、arccos、arctan 的导数是固定公式；注意 arccos 与 arcsin 相差一个负号。`,
+            core: [
+              { label: '反三角导数', tex: T`(\arcsin x)'=\frac{1}{\sqrt{1-x^2}},\qquad (\arccos x)'=-\frac{1}{\sqrt{1-x^2}}` },
+              { label: '反正切', tex: T`(\arctan x)'=\frac{1}{1+x^2}` }
+            ],
+            example: `d/dx arctan(2x)=2/(1+4x²)。`,
+            pitfall: `arcsin 和 arccos 的导数差一个负号；根号内必须为正。`
+          },
+          {
+            id: '3-5', title: '高阶导数', kind: '概念', bc: false, frq: false,
+            summary: `二阶导数是一阶导数再求导，物理中对应加速度。高阶导数用 f''、f''' 或 f⁽ⁿ⁾ 表示。`,
+            core: [
+              { label: '二阶导数', tex: T`f''(x)=\frac{d}{dx}f'(x)` },
+              { label: '物理意义', tex: T`s'(t)=v(t),\qquad s''(t)=a(t)` }
+            ],
+            example: `f(x)=x⁴，则 f'(x)=4x³，f''(x)=12x²。`,
+            pitfall: `f'' 是一阶导再求导；位置二阶导是加速度，不是速度。`,
+          }
+        ]
+      },
+      {
+        id: 'unit-4', num: 4, en: 'Contextual Applications of Differentiation', zh: '导数的实际应用',
+        weight: '6%–9%', focus: 'FRQ 高频', color: '#c2410c', soft: '#fff4e5',
+        bc: false, frq: true,
+        goal: '将导数与物理运动、几何变化率、近似和极限法则结合。',
+        points: [
+          {
+            id: '4-1', title: '导数在实际语境中的解释', kind: '应用', bc: false, frq: true,
+            summary: `导数表示“输出量相对于输入量的变化率”。解释时必须带上输入、输出和单位。`,
+            core: [
+              { label: '单位', tex: T`f'(a)\ \text{的单位}=\frac{\text{输出单位}}{\text{输入单位}}` }
+            ],
+            example: `V(t) 的单位是升，V'(5)=3 表示：当 t=5 时，体积以 3 升/分钟的速度增加。`,
+            pitfall: `必须用完整句子带单位解释；不要只写“变化率是 3”。`
+          },
+          {
+            id: '4-2', title: '直线运动：位置、速度与加速度', kind: '应用', bc: false, frq: true,
+            summary: `位置、速度、加速度之间是一阶、二阶导数关系。加速/减速要看速度与加速度是否同号。`,
+            core: [
+              { label: '运动关系', tex: T`s'(t)=v(t),\qquad v'(t)=a(t),\qquad \text{speed}=|v(t)|` },
+              { label: '总路程', tex: T`\int_a^b |v(t)|\,dt` }
+            ],
+            example: `s(t)=t³−6t²+9t，t=2 时 v=−3、a=0，瞬时速率为 3；此时既非加速也非减速。`,
+            pitfall: `减速不等于速度为负；看 v 与 a 是否异号。总路程要对 |v| 分段积分。`
+          },
+          {
+            id: '4-3', title: '相关变化率', kind: '应用', bc: false, frq: true,
+            summary: `先写出变量之间的关系，再两边对时间 t 求导。所有随时间变化的量都不能提前当常数。`,
+            core: [
+              { label: '链式关系', tex: T`A=\pi r^2\;\Rightarrow\;\frac{dA}{dt}=2\pi r\frac{dr}{dt}` }
+            ],
+            example: `圆半径以 2 cm/s 增加，半径 5 cm 时面积增加率为 20π cm²/s。`,
+            pitfall: `必须先写变量关系，再对 t 求导；不要提前代入会变化的量。`
+          },
+          {
+            id: '4-4', title: '线性近似与凹凸性估计', kind: '应用', bc: false, frq: false,
+            summary: `用切线近似曲线；切线是在曲线下方还是上方，由凹凸性决定，从而判断高估或低估。`,
+            core: [
+              { label: '线性近似', tex: T`L(x)=f(a)+f'(a)(x-a)` },
+              { label: '高估/低估', tex: T`f''>0\ \text{凹向上：线性近似低估；}\quad f''<0\ \text{凹向下：高估}` }
+            ],
+            example: `√4.1 ≈ 2+(1/4)(0.1)=2.025；因为 f(x)=√x 凹向下，该近似为高估。`,
+            pitfall: `先确认凹凸性再判断高估/低估；f''>0 是低估，f''<0 是高估。`
+          },
+          {
+            id: '4-5', title: "洛必达法则 L'Hôpital's Rule", kind: '定理', bc: false, frq: true,
+            summary: `处理 0/0 与 ∞/∞ 型未定式：分别对分子、分母求导后再求极限；使用前必须验证条件。`,
+            core: [
+              { label: '未定式', tex: T`\lim\frac{f(x)}{g(x)}=\lim\frac{f'(x)}{g'(x)}\quad \text{若为 } \frac00 \text{ 或 } \frac{\infty}{\infty}` }
+            ],
+            example: `lim x→0 sin x/x 是 0/0 型，求导后得到 cos x/1，极限为 1。`,
+            pitfall: `FRQ 严禁直接写 = 0/0；必须分别写出分子和分母的极限为 0，并说明满足洛必达条件。`
+          }
+        ]
+      },
+      {
+        id: 'unit-5', num: 5, en: 'Analytical Applications of Differentiation', zh: '导数的分析应用',
+        weight: '8%–11%', focus: '图像与极值', color: '#be123c', soft: '#fff1f3',
+        bc: false, frq: true,
+        goal: '通过一阶、二阶导数完全刻画函数图像特征。',
+        points: [
+          {
+            id: '5-1', title: '中值定理与罗尔定理', kind: '定理', bc: false, frq: true,
+            summary: `MVT 说明区间内至少存在一点，其切线斜率等于割线斜率；Rolle 是 f(a)=f(b) 的特例。`,
+            core: [
+              { label: 'MVT', tex: T`f'(c)=\frac{f(b)-f(a)}{b-a}` },
+              { label: 'Rolle', tex: T`f(a)=f(b)\;\Rightarrow\;\exists c\in(a,b),\ f'(c)=0` }
+            ],
+            example: `f(x)=x² 在 [0,2] 上，MVT 给出 2c=2，因此 c=1。`,
+            pitfall: `必须先声明闭区间连续、开区间可导；MVT 的 c 在开区间内，不在端点。`
+          },
+          {
+            id: '5-2', title: '极值定理与临界点', kind: '定理', bc: false, frq: false,
+            summary: `连续函数在闭区间上必有绝对最大值和最小值；它们只可能出现在临界点或端点。`,
+            core: [
+              { label: '临界点', tex: T`f'(c)=0\ \text{或}\ f'(c)\ \text{不存在}` },
+              { label: '候选点', tex: T`\text{临界点}+\text{两个端点}` }
+            ],
+            example: `f(x)=x³−3x 在 [−2,2] 上，候选点为 ±1、±2，比较后最大值为 2，最小值为 −2。`,
+            pitfall: `极值可能出现在端点；临界点不一定产生极值（如 x³ 在 0 处）。`
+          },
+          {
+            id: '5-3', title: '一阶导数测试', kind: '图像', bc: false, frq: false,
+            summary: `用 f' 的符号判断单调性；符号从正变负得到局部最大，从负变正得到局部最小。`,
+            core: [
+              { label: '单调性', tex: T`f'>0\ \text{递增},\qquad f'<0\ \text{递减}` },
+              { label: '极值判定', tex: T`f':+\to -\ \text{局部最大},\qquad f':-\to +\ \text{局部最小}` }
+            ],
+            example: `f(x)=x³−3x，f'(x)=3(x−1)(x+1)，符号在 −1 由正变负，在 1 由负变正。`,
+            pitfall: `先找临界点再画符号表；f'=0 但符号不变不是极值。`,
+          },
+          {
+            id: '5-4', title: '二阶导数测试：凹凸性与拐点', kind: '图像', bc: false, frq: false,
+            summary: `f'' 的符号决定凹凸性；在临界点处，f'' 的符号可快速判断极大或极小。`,
+            core: [
+              { label: '凹凸性', tex: T`f''>0\ \text{凹向上},\qquad f''<0\ \text{凹向下}` },
+              { label: '二阶测试', tex: T`f'(c)=0,\ f''(c)>0\Rightarrow\text{局部最小};\quad f''(c)<0\Rightarrow\text{局部最大}` }
+            ],
+            example: `f(x)=x⁴ 在 0 处 f'=0 且 f''=0，二阶测试失效，但函数仍取得局部最小。`,
+            pitfall: `f''=0 不能直接判定拐点；拐点还要求凹凸性发生改变。`,
+          },
+          {
+            id: '5-5', title: `由 f' 图像推导 f 的图像`, kind: '图像', bc: false, frq: true,
+            summary: `f' 的 y 值是 f 的斜率。看 f' 的正负判断增减，看 f' 的升降判断凹凸。`,
+            core: [
+              { label: '关键对应', tex: T`f'>0\Rightarrow f\uparrow;\quad f'\uparrow\Rightarrow f''>0\Rightarrow f\ \text{凹向上}` },
+              { label: '极值与拐点', tex: T`f'\ \text{变号}\Rightarrow f\ \text{极值};\qquad f'\ \text{取极值}\Rightarrow f\ \text{拐点}` }
+            ],
+            example: `若 f' 在 x=2 从负变正，则 f 在 x=2 取得局部最小；若 f' 从减变增，则 f 的凹凸性改变。`,
+            pitfall: `f' 的 y 值是斜率，不是函数值；f' 为负不代表 f 为负。`,
+          },
+          {
+            id: '5-6', title: '最优化问题', kind: '应用', bc: false, frq: true,
+            summary: `先设目标函数，再写约束条件，确定定义域；比较临界点和端点，最后用完整句子回答。`,
+            core: [
+              { label: '约束下的目标函数', tex: T`A(x)=x(50-x),\qquad 0<x<50` }
+            ],
+            example: `用 100 m 篱笆围矩形，最大面积为 25×25=625 m²。`,
+            pitfall: `不要只求导令零；闭区间问题必须比较端点和临界点，并写单位。`
+          }
+        ]
+      },
+      {
+        id: 'unit-6', num: 6, en: 'Integration and Accumulation of Change', zh: '积分与变化累积',
+        weight: '17%–20%', focus: '核心大头（含 BC）', color: '#0891b2', soft: '#e8f8fb',
+        bc: false, frq: true,
+        goal: '掌握定积分概念、微积分基本定理及 BC 进阶积分技巧。',
+        points: [
+          {
+            id: '6-1', title: '黎曼和与梯形法则', kind: '近似', bc: false, frq: true,
+            summary: `用矩形或梯形近似曲线下的面积；分割越细，近似通常越接近定积分。`,
+            core: [
+              { label: '梯形法则', tex: T`T_n=\frac{\Delta x}{2}\left[f(x_0)+2f(x_1)+\cdots+2f(x_{n-1})+f(x_n)\right]` },
+              { label: '中点黎曼和', tex: T`\sum_{i=1}^{n} f\!\left(\frac{x_{i-1}+x_i}{2}\right)\Delta x` }
+            ],
+            example: `用 n=2 的梯形法则估计 ∫₀² x² dx：Δx=1，T₂=1/2[0+2(1)+4]=3。`,
+            pitfall: `左/右黎曼和可能高估或低估，取决于函数增减性；读图题要看清用的是哪一侧。`
+          },
+          {
+            id: '6-2', title: '定积分的极限定义与基本性质', kind: '定义', bc: false, frq: false,
+            summary: `定积分是黎曼和的极限，是一个数；它满足线性、区间可加、上下限交换变号等性质。`,
+            core: [
+              { label: '定积分定义', tex: T`\int_a^b f(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^{n}f(x_i^*)\Delta x` },
+              { label: '基本性质', tex: T`\int_a^a f=0,\qquad \int_a^b f=-\int_b^a f` }
+            ],
+            example: `∫₀²(3x+1) dx = [3x²/2+x]₀² = 6+2 = 8。`,
+            pitfall: `定积分是数，不定积分是函数族；交换上下限要变号，不要漏掉。`
+          },
+          {
+            id: '6-3', title: '微积分基本定理 FTC 1 & 2', kind: '定理', bc: false, frq: true,
+            summary: `FTC 连接微分与积分：变上限积分求导还原被积函数；定积分可用原函数在端点的差计算。`,
+            core: [
+              { label: 'FTC 1', tex: T`\frac{d}{dx}\int_a^{g(x)}f(t)\,dt=f(g(x))\,g'(x)` },
+              { label: 'FTC 2', tex: T`\int_a^b f(x)\,dx=F(b)-F(a)` }
+            ],
+            example: `d/dx ∫₀^{x²} sin t dt = 2x sin(x²)。`,
+            pitfall: `上限是 g(x) 时不要忘记乘 g'(x)；若下限也变，要先拆分或加负号。`
+          },
+          {
+            id: '6-4', title: '不定积分与换元积分法', kind: '计算', bc: false, frq: true,
+            summary: `换元积分的核心是把内层函数及其导数一起换掉；定积分换元时上下限也要一起换。`,
+            core: [
+              { label: 'U-Substitution', tex: T`\int f(g(x))g'(x)\,dx=\int f(u)\,du` }
+            ],
+            example: `∫2x(x²+1)³ dx = (x²+1)⁴/4 + C。`,
+            pitfall: `换元后要换回 x；定积分换元要同时换上下限，且不要漏掉 dx。`
+          },
+          {
+            id: '6-5', title: '长除法与配方法', kind: '计算', bc: false, frq: false,
+            summary: `遇到假分式先做长除法化为真分式；含二次式时配方，便于使用 u-sub 或反三角公式。`,
+            core: [
+              { label: '配方', tex: T`x^2+2x+5=(x+1)^2+4` },
+              { label: '化为真分式', tex: T`\frac{x^2+1}{x+1}=x-1+\frac{2}{x+1}` }
+            ],
+            example: `∫(x²+1)/(x+1) dx = x²/2−x+2ln|x+1|+C。`,
+            pitfall: `先比较分子分母次数；真分式才可直接部分分式或配方。`
+          },
+          {
+            id: '6-6', title: '分部积分法（BC 专属）', kind: '计算', bc: true, frq: true,
+            summary: `用于“多项式 × 指数/三角/对数”等乘积形式；选择 u 时让它求导后变简单。`,
+            core: [
+              { label: '分部积分', tex: T`\int u\,dv=uv-\int v\,du` },
+              { label: 'LIPET 选择顺序', tex: T`\text{Log},\ \text{Inverse trig},\ \text{Polynomial},\ \text{Exponential},\ \text{Trig}` }
+            ],
+            example: `∫x eˣ dx = x eˣ − eˣ + C。`,
+            pitfall: `选 u 要让它求导后变简单；表格法注意正负号交替。`
+          },
+          {
+            id: '6-7', title: '线性部分分式分解（BC 专属）', kind: '计算', bc: true, frq: false,
+            summary: `把有理函数拆成简单分式后再积分；本课程只要求分母为非重线性因子的情形。`,
+            core: [
+              { label: '分解形式', tex: T`\frac{1}{(x-1)(x+2)}=\frac{A}{x-1}+\frac{B}{x+2}` },
+              { label: '结果', tex: T`\frac13\left(\frac{1}{x-1}-\frac{1}{x+2}\right)` }
+            ],
+            example: `分解后逐项积分，得到 (1/3)ln|x−1|−(1/3)ln|x+2|+C。`,
+            pitfall: `仅限非重线性因子；先做长除法化为真分式，再设待定系数。`
+          },
+          {
+            id: '6-8', title: '反常积分（BC 专属）', kind: '定理', bc: true, frq: true,
+            summary: `无穷限或无界被积函数的积分要用极限定义；判断敛散性时，p-级数和比较判别最常用。`,
+            core: [
+              { label: 'p-判别', tex: T`\int_1^\infty \frac{1}{x^p}\,dx\ \text{收敛}\iff p>1` },
+              { label: '示例', tex: T`\int_1^\infty \frac{1}{x^2}\,dx=\lim_{b\to\infty}\left[-\frac1x\right]_1^b=1` }
+            ],
+            example: `∫₁^∞ 1/x dx 发散（p=1），而 ∫₁^∞ 1/x² dx 收敛（p=2）。`,
+            pitfall: `必须先写极限定义；不能直接把 ∞ 代入原函数。无界点处要拆成极限。`
+          }
+        ]
+      },
+      {
+        id: 'unit-7', num: 7, en: 'Differential Equations', zh: '微分方程',
+        weight: '6%–9%', focus: 'FRQ 必考（含 BC）', color: '#4f46e5', soft: '#eef0ff',
+        bc: false, frq: true,
+        goal: '会画斜率场、会解可分离变量方程，并掌握 BC 专属的数值解与逻辑斯蒂模型。',
+        points: [
+          {
+            id: '7-1', title: '微分方程建模与解的验证', kind: '概念', bc: false, frq: false,
+            summary: `把变化率写成含 x、y 的方程；验证解时要同时代回微分方程和初始条件。`,
+            core: [
+              { label: '验证解', tex: T`y'=f(x,y),\qquad y(a)=y_0` }
+            ],
+            example: `y=Ce^{2x} 满足 y'=2y；若 y(0)=3，则 C=3，特解为 y=3e^{2x}。`,
+            pitfall: `验证解要同时代回方程和初始条件；任意常数 C 由初值确定。`
+          },
+          {
+            id: '7-2', title: '斜率场绘制与匹配', kind: '图像', bc: false, frq: true,
+            summary: `在网格点上画出斜率为 f(x,y) 的短线段；积分曲线在每一点都与斜率场相切。`,
+            core: [
+              { label: '斜率', tex: T`\text{slope at }(x,y)=f(x,y)` }
+            ],
+            example: `y'=x+y 在点 (0,1) 的斜率为 1，在点 (1,0) 的斜率也为 1，但场的方向不同。`,
+            pitfall: `匹配斜率场看每个点的斜率，不要把它当成函数图像本身；解曲线切线方向与场一致。`
+          },
+          {
+            id: '7-3', title: "欧拉法 Euler's Method（BC 专属）", kind: '数值', bc: true, frq: false,
+            summary: `用当前点斜率沿切线方向前进一小步，得到下一个近似点；步长越小通常越准。`,
+            core: [
+              { label: '迭代公式', tex: T`y_{n+1}=y_n+\Delta x\, f(x_n,y_n)` },
+              { label: '横坐标更新', tex: T`x_{n+1}=x_n+\Delta x` }
+            ],
+            example: `y'=x+y，y(0)=1，Δx=0.5，则 y₁=1+0.5(0+1)=1.5。`,
+            pitfall: `Euler 用当前点斜率前进，不是用终点斜率；步长越小通常越准，但计算量增大。`
+          },
+          {
+            id: '7-4', title: '分离变量法', kind: '计算', bc: false, frq: true,
+            summary: `把含 y 的项移到 dy 一侧、含 x 的项移到 dx 一侧，两边分别积分，再用初值求特解。`,
+            core: [
+              { label: '分离变量', tex: T`g(y)\,dy=f(x)\,dx\;\Rightarrow\;\int g(y)\,dy=\int f(x)\,dx` }
+            ],
+            example: `dy/dx=xy，分离后得 y=Ce^{x²/2}；若 y(0)=2，则 y=2e^{x²/2}。`,
+            pitfall: `两边分别积分后只加一个常数 C；注意初值求特解，不要漏掉绝对值或定义域。`
+          },
+          {
+            id: '7-5', title: '指数增长与衰减模型', kind: '应用', bc: false, frq: false,
+            summary: `当变化率与当前量成正比时，解是指数函数；k>0 增长，k<0 衰减。`,
+            core: [
+              { label: '指数模型', tex: T`\frac{dy}{dt}=ky\;\Rightarrow\;y=Ce^{kt}` },
+              { label: '半衰期/倍增期', tex: T`t_{1/2}=\frac{\ln 2}{-k}\quad(k<0),\qquad t_{\text{double}}=\frac{\ln 2}{k}\quad(k>0)` }
+            ],
+            example: `y'=0.03y，y(0)=200，则 y=200e^{0.03t}。`,
+            pitfall: `k>0 增长，k<0 衰减；不要漏初始常数 C，也不要混淆倍增期与增长率。`
+          },
+          {
+            id: '7-6', title: '逻辑斯蒂模型（BC 专属）', kind: '应用', bc: true, frq: true,
+            summary: `增长率先随种群增大而增大，接近环境容纳量时增长变慢；最大增长率出现在 P=L/2。`,
+            core: [
+              { label: '逻辑斯蒂方程', tex: T`\frac{dP}{dt}=kP\left(1-\frac{P}{L}\right)` },
+              { label: '解与最大增长点', tex: T`P=\frac{L}{1+Ae^{-kt}},\qquad \text{growth max at }P=\frac{L}{2}` }
+            ],
+            example: `若 L=1000，则种群在 P=500 时增长最快，而不是在 P=1000 时。`,
+            pitfall: `最大增长率不是 P=L，而是 P=L/2；L 是环境容纳量，不是当前种群数量。`
+          }
+        ]
+      },
+      {
+        id: 'unit-8', num: 8, en: 'Applications of Integration', zh: '积分的应用',
+        weight: '6%–9%', focus: '面积体积（含 BC）', color: '#059669', soft: '#e9f8f0',
+        bc: false, frq: true,
+        goal: '用“微元切片”思想解决面积、体积与弧长问题。',
+        points: [
+          {
+            id: '8-1', title: '函数的平均值', kind: '应用', bc: false, frq: false,
+            summary: `函数在区间上的平均值等于“总累积量除以区间长度”，不是端点值的平均。`,
+            core: [
+              { label: '平均值', tex: T`f_{\text{avg}}=\frac{1}{b-a}\int_a^b f(x)\,dx` }
+            ],
+            example: `f(x)=x² 在 [0,3] 上的平均值为 (1/3)∫₀³x²dx=3。`,
+            pitfall: `分母是区间长度 b−a；不要把“平均函数值”与“平均变化率”混淆。`
+          },
+          {
+            id: '8-2', title: '积分在运动学中的应用', kind: '应用', bc: false, frq: true,
+            summary: `速度积分得到位移，速率积分得到总路程；总路程要把速度变号的区间分开计算。`,
+            core: [
+              { label: '位移', tex: T`\int_a^b v(t)\,dt=s(b)-s(a)` },
+              { label: '总路程', tex: T`\int_a^b |v(t)|\,dt` }
+            ],
+            example: `v(t)=t−2 在 [0,3] 上，位移为 −1.5，总路程为 2.5。`,
+            pitfall: `位移可为负，总路程非负；求总路程要按速度零点分段。`
+          },
+          {
+            id: '8-3', title: '净变化定理', kind: '定理', bc: false, frq: false,
+            summary: `变化率的积分等于总量的净变化；进入率减去流出率得到净增加量。`,
+            core: [
+              { label: '净变化', tex: T`\int_a^b \text{rate}(t)\,dt=\text{final}-\text{initial}` },
+              { label: '进出模型', tex: T`\text{net change}=\int_a^b(\text{in rate}-\text{out rate})\,dt` }
+            ],
+            example: `水池进水率 5 L/min、出水率 3 L/min，10 分钟净增加 20 L。`,
+            pitfall: `净变化不是总量；进入和流出要分别积分再相减。`
+          },
+          {
+            id: '8-4', title: '曲线围成的面积', kind: '应用', bc: false, frq: true,
+            summary: `先求交点确定上下（或左右）关系，再对“上减下”或“右减左”积分。`,
+            core: [
+              { label: '对 x 积分', tex: T`A=\int_a^b\left[f(x)-g(x)\right]dx` },
+              { label: '对 y 积分', tex: T`A=\int_c^d\left[R(y)-L(y)\right]dy` }
+            ],
+            example: `y=x 与 y=x² 在 [0,1] 围成的面积为 ∫₀¹(x−x²)dx=1/6。`,
+            pitfall: `先求交点确定上下/左右；不要不加绝对值就积分，否则可能得到“净面积”而非面积。`
+          },
+          {
+            id: '8-5', title: '已知截面求体积', kind: '应用', bc: false, frq: true,
+            summary: `体积等于截面积沿轴累积：V=∫A(x)dx。截面积按形状公式计算。`,
+            core: [
+              { label: '体积', tex: T`V=\int_a^b A(x)\,dx` },
+              { label: '常见截面', tex: T`\text{square}:s^2,\quad \text{semicircle}:\frac{\pi s^2}{8},\quad \text{equilateral}:\frac{\sqrt3}{4}s^2` }
+            ],
+            example: `若某处截面是直径为 s 的半圆，则该处面积为 πs²/8。`,
+            pitfall: `直径 s 的半圆面积是 πs²/8，不是 πs²/4；先确认 s 是边长、半径还是直径。`
+          },
+          {
+            id: '8-6', title: '圆盘法与垫圈法', kind: '应用', bc: false, frq: true,
+            summary: `绕轴旋转时，截面是圆盘或垫圈；体积是对“外半径平方减内半径平方”积分。`,
+            core: [
+              { label: '圆盘法', tex: T`V=\pi\int_a^b\left[f(x)\right]^2dx` },
+              { label: '垫圈法', tex: T`V=\pi\int_a^b\left(R^2-r^2\right)dx` }
+            ],
+            example: `y=√x 绕 x 轴旋转，[0,4] 上的体积为 π∫₀⁴x dx=8π。`,
+            pitfall: `绕非坐标轴旋转时，半径要写成到旋转轴的距离；垫圈法先外半径平方减内半径平方。`
+          },
+          {
+            id: '8-7', title: '光滑平面曲线的弧长（BC 专属）', kind: '应用', bc: true, frq: false,
+            summary: `把曲线切成小段，用勾股定理累积；被积函数是“1 加斜率平方”的平方根。`,
+            core: [
+              { label: '弧长', tex: T`L=\int_a^b\sqrt{1+\left[f'(x)\right]^2}\,dx` }
+            ],
+            example: `f(x)=x^{3/2} 在 [0,2] 上，f'(x)=(3/2)√x，代入弧长公式计算。`,
+            pitfall: `根号内是 1+(dy/dx)²，不是 1+dy/dx；积分前先化简被积函数。`
+          }
+        ]
+      },
+      {
+        id: 'unit-9', num: 9, en: 'Parametric, Polar & Vector-Valued Functions', zh: '参数、极坐标与向量函数',
+        weight: '11%–12%', focus: 'BC 专属', color: '#9333ea', soft: '#f6edff',
+        bc: true, frq: true,
+        goal: '将微积分从直角坐标系拓展到二维运动与极坐标。',
+        points: [
+          {
+            id: '9-1', title: '参数方程的一阶与二阶导数', kind: '计算', bc: true, frq: true,
+            summary: `先分别对 t 求 x、y 的导数，再用 dy/dx=(dy/dt)/(dx/dt)；二阶导要再除以 dx/dt。`,
+            core: [
+              { label: '一阶导数', tex: T`\frac{dy}{dx}=\frac{dy/dt}{dx/dt}` },
+              { label: '二阶导数', tex: T`\frac{d^2y}{dx^2}=\frac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{dx/dt}` }
+            ],
+            example: `x=t²、y=t³，则 dy/dx=3t/2，d²y/dx²=3/(4t)。`,
+            pitfall: `二阶导不是 d²y/dt² 除以 d²x/dt²；要对一阶导再对 t 求导后除以 dx/dt。`
+          },
+          {
+            id: '9-2', title: '参数曲线的弧长', kind: '应用', bc: true, frq: false,
+            summary: `把速率 √((dx/dt)²+(dy/dt)²) 沿参数区间累积，得到曲线长度。`,
+            core: [
+              { label: '参数弧长', tex: T`L=\int_a^b\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\,dt` }
+            ],
+            example: `x=cos t、y=sin t，0≤t≤2π，弧长为 ∫₀^{2π}1 dt=2π。`,
+            pitfall: `被积函数是速率，不是斜率；要确认参数区间与曲线是否只走一遍。`
+          },
+          {
+            id: '9-3', title: '向量值函数与平面运动', kind: '应用', bc: true, frq: false,
+            summary: `向量值函数描述位置；导数给速度向量，二阶导给加速度向量，速度的大小是速率。`,
+            core: [
+              { label: '运动关系', tex: T`\vec r(t),\quad \vec v(t)=\vec r'(t),\quad \vec a(t)=\vec r''(t)` },
+              { label: '速率与路程', tex: T`\text{speed}=|\vec v(t)|,\qquad \text{distance}=\int_a^b|\vec v(t)|\,dt` }
+            ],
+            example: `r(t)=(t,t²)，则 v=(1,2t)，speed=√(1+4t²)。`,
+            pitfall: `速度是向量，速率是标量；总路程积分的是速率，不是速度向量。`
+          },
+          {
+            id: '9-4', title: '极坐标方程的导数与切线', kind: '计算', bc: true, frq: true,
+            summary: `把极坐标转换为参数方程 x=r cosθ、y=r sinθ，再用参数方程求 dy/dx；水平/垂直切线看分子分母。`,
+            core: [
+              { label: '转换', tex: T`x=r(\theta)\cos\theta,\qquad y=r(\theta)\sin\theta` },
+              { label: '切线斜率', tex: T`\frac{dy}{dx}=\frac{dy/d\theta}{dx/d\theta}` }
+            ],
+            example: `求 r=1+cosθ 在 θ=π/2 处的切线：先算 dx/dθ、dy/dθ，再代入斜率公式。`,
+            pitfall: `极坐标切线不能直接写成 r'/r；水平切线需 dy/dθ=0 且 dx/dθ≠0，垂直切线反之。`,
+          },
+          {
+            id: '9-5', title: '极坐标围成的面积', kind: '应用', bc: true, frq: true,
+            summary: `极坐标面积用 1/2∫r²dθ；两条曲线之间的面积用外曲线平方减内曲线平方。`,
+            core: [
+              { label: '单曲线面积', tex: T`A=\frac12\int_\alpha^\beta r^2\,d\theta` },
+              { label: '两曲线之间', tex: T`A=\frac12\int_\alpha^\beta\left(R^2-r^2\right)d\theta` }
+            ],
+            example: `r=2cosθ 表示半径 1 的圆，其面积为 π。`,
+            pitfall: `面积公式有 1/2；求交叠区域要确定角度范围并“外减内”。`
+          }
+        ]
+      },
+      {
+        id: 'unit-10', num: 10, en: 'Infinite Sequences and Series', zh: '无穷数列与级数',
+        weight: '17%–18%', focus: 'BC 专属 · 难点', color: '#b45309', soft: '#fff6e6',
+        bc: true, frq: true,
+        goal: '掌握级数敛散性判断工具箱，以及用泰勒多项式逼近函数。',
+        points: [
+          {
+            id: '10-1', title: '级数收敛与发散的定义', kind: '概念', bc: true, frq: false,
+            summary: `级数收敛看部分和数列是否有极限；通项趋于 0 是必要条件，但不是充分条件。`,
+            core: [
+              { label: '部分和', tex: T`S_n=\sum_{k=1}^{n}a_k,\qquad \sum_{k=1}^{\infty}a_k=\lim_{n\to\infty}S_n` },
+              { label: '必要不充分', tex: T`\sum a_k\ \text{收敛}\Rightarrow a_k\to0,\qquad a_k\to0\nRightarrow\sum a_k\ \text{收敛}` }
+            ],
+            example: `几何级数 1/2+1/4+1/8+… 的部分和趋于 1，因此收敛；调和级数通项趋于 0 却发散。`,
+            pitfall: `不要用“通项趋于 0”直接判定收敛；它只能用来判定发散（通项不趋于 0 必定发散）。`
+          },
+          {
+            id: '10-2', title: '几何级数', kind: '公式', bc: true, frq: false,
+            summary: `每一项等于前一项乘以公比 r；当 |r|<1 时收敛，否则发散。`,
+            core: [
+              { label: '求和', tex: T`\sum_{n=0}^{\infty}ar^n=\frac{a}{1-r},\qquad |r|<1` },
+              { label: '发散条件', tex: T`|r|\ge1\ \text{时发散}` }
+            ],
+            example: `3+1+1/3+… 是 a=3、r=1/3 的几何级数，和为 3/(1−1/3)=9/2。`,
+            pitfall: `首项 a 是级数的第一项；r=1 时发散，不能套 a/(1−r)。`
+          },
+          {
+            id: '10-3', title: '级数敛散性判断工具箱', kind: '工具', bc: true, frq: true,
+            summary: `先看通项是否趋于 0，再按级数形态选择判别法。下面的卡片可作为判断路径的速查表。`,
+            core: [
+              { label: '第 n 项发散判别', tex: T`a_n\nrightarrow0\;\Rightarrow\;\sum a_n\ \text{发散}` }
+            ],
+            toolbox: [
+              { name: '第 n 项发散', when: '先做；通项不趋于 0 直接发散。', result: 'aₙ↛0 → 发散' },
+              { name: '几何级数', when: '相邻项比值为常数。', result: '|r|<1 收敛，和为 a/(1−r)' },
+              { name: 'p-级数', when: '形如 Σ1/n^p。', result: 'p>1 收敛；p≤1 发散' },
+              { name: '积分判别', when: '项为正、递减、可写成 f(n)。', result: 'Σf(n) 与 ∫f(x)dx 同敛散' },
+              { name: '直接比较', when: '能找到已知敛散性的界。', result: '小收敛则大收敛；大发散则小发散' },
+              { name: '极限比较', when: '通项与已知级数同阶。', result: 'lim aₙ/bₙ 为正常数 → 同敛散' },
+              { name: '交错级数', when: '项正负交替、绝对值递减趋于 0。', result: '收敛；误差≤下一项绝对值' },
+              { name: '比值判别', when: '含阶乘、指数或递推乘积。', result: 'L<1 绝对收敛；L>1 发散；L=1 失效' },
+              { name: '根值判别', when: '含 n 次方或复杂幂。', result: 'L<1 绝对收敛；L>1 发散；L=1 失效' },
+              { name: '绝对/条件收敛', when: '先判断 Σ|aₙ| 是否收敛。', result: '绝对收敛必收敛；条件收敛=收敛但绝对值级数发散' }
+            ],
+            example: `Σ1/n²：p=2>1，收敛；Σ1/n：p=1，发散。`,
+            pitfall: `不要拿到级数就套比值法；先做第 n 项判别，再按形态选择最省力的方法。`
+          },
+          {
+            id: '10-4', title: '交错级数判别法与误差界', kind: '定理', bc: true, frq: false,
+            summary: `交错级数若绝对值递减且趋于 0，则收敛；用部分和近似时，误差不超过下一个未使用项的绝对值。`,
+            core: [
+              { label: 'AST 条件', tex: T`b_n>0,\quad b_{n+1}\le b_n,\quad b_n\to0` },
+              { label: '误差界', tex: T`|S-S_n|\le b_{n+1}` }
+            ],
+            example: `Σ(−1)ⁿ/n 收敛；用前 n 项近似，误差不超过 1/(n+1)。`,
+            pitfall: `AST 只保证收敛，不保证绝对收敛；误差界是“下一个未使用项”的绝对值。`
+          },
+          {
+            id: '10-5', title: '比值判别法', kind: '定理', bc: true, frq: false,
+            summary: `适用于含阶乘、指数或递推乘积的级数；比值的极限小于 1 绝对收敛，大于 1 发散。`,
+            core: [
+              { label: '比值判别', tex: T`L=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|` },
+              { label: '判定', tex: T`L<1\ \text{绝对收敛},\qquad L>1\ \text{发散},\qquad L=1\ \text{失效}` }
+            ],
+            example: `Σ n!/10ⁿ 的比值极限为 ∞，因此发散。`,
+            pitfall: `L=1 时判别法失效，需要改用其他方法（如 p-级数）；结果要加绝对值。`
+          },
+          {
+            id: '10-6', title: '绝对收敛与条件收敛', kind: '概念', bc: true, frq: false,
+            summary: `绝对值级数收敛叫绝对收敛；原级数收敛但绝对值级数发散叫条件收敛。`,
+            core: [
+              { label: '逻辑关系', tex: T`\sum|a_n|\ \text{收敛}\Rightarrow\sum a_n\ \text{收敛}` },
+              { label: '条件收敛', tex: T`\sum a_n\ \text{收敛，但}\sum|a_n|\ \text{发散}` }
+            ],
+            example: `Σ(−1)ⁿ/n 条件收敛；Σ(−1)ⁿ/n² 绝对收敛。`,
+            pitfall: `条件收敛不是“有条件才收敛”；它仍然是收敛的，只是绝对值级数发散。`
+          },
+          {
+            id: '10-7', title: '泰勒多项式与麦克劳林级数', kind: '公式', bc: true, frq: true,
+            summary: `用多项式在展开点附近逼近函数；麦克劳林级数是在 a=0 处的泰勒级数。`,
+            core: [
+              { label: '泰勒多项式', tex: T`P_n(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k` },
+              { label: '麦克劳林', tex: T`\sum_{k=0}^{\infty}\frac{f^{(k)}(0)}{k!}x^k` }
+            ],
+            example: `eˣ 在 0 处的三阶泰勒多项式为 1+x+x²/2+x³/6。`,
+            pitfall: `阶乘与幂次要对齐；泰勒多项式只在展开点附近近似，不是全局等于原函数。`
+          },
+          {
+            id: '10-8', title: '四个必须背诵的麦克劳林展开式', kind: '公式', bc: true, frq: true,
+            summary: `eˣ、sin x、cos x、1/(1−x) 是 AP 级数题的核心积木，要连同收敛区间一起记。`,
+            core: [
+              { label: '指数与三角', tex: T`e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!},\quad \sin x=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{(2n+1)!}` },
+              { label: '余弦与几何级数', tex: T`\cos x=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n}}{(2n)!},\quad \frac1{1-x}=\sum_{n=0}^{\infty}x^n\ (|x|<1)` }
+            ],
+            example: `e^0.1 ≈ 1+0.1+0.005+0.0001667，前三项已很接近。`,
+            pitfall: `1/(1−x) 的收敛区间是 |x|<1；代入变形后要重新检查端点与收敛区间。`
+          },
+          {
+            id: '10-9', title: '拉格朗日误差界', kind: '定理', bc: true, frq: true,
+            summary: `用泰勒多项式近似函数时，误差可用下一阶导数的上界估计。`,
+            core: [
+              { label: '拉格朗日余项', tex: T`|R_n(x)|\le \frac{M|x-a|^{n+1}}{(n+1)!}` },
+              { label: 'M 的含义', tex: T`M=\max_{\xi\in I}\left|f^{(n+1)}(\xi)\right|` }
+            ],
+            example: `用三阶泰勒多项式近似 e^0.1，误差不超过 e^{0.1}(0.1)⁴/4!。`,
+            pitfall: `M 是区间上导数的上界，不是展开点导数；要取最大可能值。`
+          },
+          {
+            id: '10-10', title: '幂级数的收敛半径与收敛区间', kind: '定理', bc: true, frq: true,
+            summary: `先用比值或根值判别求收敛半径，再把两个端点分别代入原级数检验敛散性。`,
+            core: [
+              { label: '收敛半径', tex: T`R=\frac{1}{\limsup_{n\to\infty}\sqrt[n]{|c_n|}}` },
+              { label: '收敛区间', tex: T`(a-R,a+R)\ \text{再逐一检验端点}` }
+            ],
+            example: `Σxⁿ/n 的收敛半径为 1；x=1 时调和级数发散，x=−1 时交错级数收敛，故收敛区间为 [−1,1)。`,
+            pitfall: `收敛半径只给出开区间；两个端点必须分别代入原级数判断，不能想当然。`
+          },
+          {
+            id: '10-11', title: '幂级数的逐项求导、积分与代入', kind: '计算', bc: true, frq: false,
+            summary: `在收敛区间内，幂级数可以逐项求导、逐项积分；代入变形可得到新的展开式，但要重新检查端点。`,
+            core: [
+              { label: '逐项求导', tex: T`\frac{d}{dx}\sum c_n(x-a)^n=\sum n c_n(x-a)^{n-1}` },
+              { label: '逐项积分', tex: T`\int\sum c_n(x-a)^n dx=\sum c_n\frac{(x-a)^{n+1}}{n+1}+C` }
+            ],
+            example: `由 1/(1−x)=Σxⁿ 逐项求导得 1/(1−x)²=Σ n x^{n−1}，|x|<1。`,
+            pitfall: `逐项求导/积分后要重新检验端点；代入 u=… 时收敛区间会随之改变。`
+          }
+        ]
+      }
+    ];
+
+    const I18N_UNITS = {
+      1: { focus: `Foundational concepts`, goal: `Build intuition for "approaching" and master algebraic limits and continuity.` },
+      2: { focus: `Computational foundation`, goal: `Understand the geometric meaning of the derivative and master basic differentiation rules.` },
+      3: { focus: `Advanced differentiation`, goal: `Master advanced techniques: chain, implicit, inverse, and inverse trig differentiation.` },
+      4: { focus: `High-freq FRQ`, goal: `Connect derivatives to motion, geometric rates, approximation, and indeterminate forms.` },
+      5: { focus: `Graphs & extrema`, goal: `Characterize graphs completely using first and second derivatives.` },
+      6: { focus: `Core major topic (incl. BC)`, goal: `Master definite integrals, the Fundamental Theorem of Calculus, and BC integration techniques.` },
+      7: { focus: `FRQ staple (incl. BC)`, goal: `Draw slope fields, solve separable equations, and use BC numerical and logistic models.` },
+      8: { focus: `Area & volume (incl. BC)`, goal: `Use infinitesimal slices to solve area, volume, and arc length problems.` },
+      9: { focus: `BC only`, goal: `Extend calculus to parametric motion, polar curves, and vector-valued functions.` },
+      10: { focus: `BC only · Advanced`, goal: `Master the convergence-test toolbox and Taylor polynomial approximations.` }
+    };
+
+    const I18N_POINTS = {
+      '1-1': {
+        title: `Instantaneous Rate of Change & the Idea of a Limit`, kind: `Concept`,
+        summary: `Use graphs and tables to build the intuition of "approaching." A limit depends on nearby values, not on whether the function is defined at the point.`,
+        example: `For f(x)=(x²−1)/(x−1), values at x=0.9, 0.99, 1.01 approach 2, so the limit is 2.`,
+        pitfall: `Whether f is defined at the point does not determine whether the limit exists; do not substitute x=a immediately.`
+      },
+      '1-2': {
+        title: `Limit Laws & Algebraic Simplification`, kind: `Computation`,
+        summary: `Try direct substitution first; for 0/0 indeterminate forms, factor, rationalize, or combine fractions.`,
+        example: `Factor the numerator to cancel x−3 before evaluating the limit.`,
+        pitfall: `A denominator tending to 0 does not mean the limit fails to exist; 0/0 is indeterminate and must be simplified.`
+      },
+      '1-3': {
+        title: `Squeeze Theorem & Two Special Limits`, kind: `Theorem`,
+        summary: `If a function is trapped between two functions with the same limit, its limit is forced to that value.`,
+        example: `Since −x² ≤ x² sin(1/x) ≤ x² and both bounds approach 0, the limit is 0.`,
+        pitfall: `Special limits require the variable to approach 0; for sin(3x)/x, first rewrite as 3·sin(3x)/(3x).`
+      },
+      '1-4': {
+        title: `Three Conditions for Continuity & Discontinuities`, kind: `Concept`,
+        summary: `Continuity requires three conditions. Discontinuities are classified as removable, jump, or infinite.`,
+        example: `(x²−1)/(x−1) is undefined at x=1 but has limit 2, so it is a removable discontinuity.`,
+        pitfall: `A removable discontinuity is fixed by filling one point; a jump has unequal one-sided limits; a vertical asymptote gives an infinite discontinuity.`
+      },
+      '1-5': {
+        title: `Infinite Limits & Horizontal/Vertical Asymptotes`, kind: `Graphs`,
+        summary: `Infinite limits describe unbounded function values and vertical asymptotes; limits at infinity describe horizontal asymptotes.`,
+        example: `(3x²+1)/(x²−4) has horizontal asymptote y=3 and vertical asymptotes x=2, x=−2.`,
+        pitfall: `Horizontal asymptotes are y=constants (at most two); vertical asymptotes are x=constants.`
+      },
+      '1-6': {
+        title: `Intermediate Value Theorem (IVT)`, kind: `Theorem`,
+        summary: `A continuous function on a closed interval attains every value between its endpoint values. It is the standard tool for proving that a root exists.`,
+        example: `f(x)=x³+x−1 is continuous on [0,1] with f(0)=−1 and f(1)=1, so a root exists.`,
+        pitfall: `In an FRQ, always state that f is continuous on [a,b] first; IVT guarantees existence, not uniqueness.`
+      },
+      '2-1': {
+        title: `Average & Instantaneous Rate of Change`, kind: `Concept`,
+        summary: `AROC is the slope of a secant line; IROC is the slope of a tangent line and is the derivative.`,
+        example: `For s(t)=t², average velocity on [3,5] is 8, while instantaneous velocity at t=3 is 6.`,
+        pitfall: `Distinguish secant slope from tangent slope, and include units in contextual answers.`
+      },
+      '2-2': {
+        title: `Two Limit Definitions of the Derivative`, kind: `Definition`,
+        summary: `Both definitions express the derivative as a limit of a difference quotient; FRQs often require using the definition.`,
+        example: `Expand (x+h)²−x², cancel h, then take h→0 to get 2x.`,
+        pitfall: `Cancel h or (x−a) before taking the limit; you cannot set h=0 too early.`
+      },
+      '2-3': {
+        title: `Differentiability & Continuity`, kind: `Concept`,
+        summary: `Differentiability implies continuity, but continuity does not imply differentiability. Corners, vertical tangents, and discontinuities are non-differentiable.`,
+        example: `|x| is continuous at 0 but has left derivative −1 and right derivative 1, so it is not differentiable.`,
+        pitfall: `Use one-sided derivatives at corners; do not assume a continuous graph is always smooth.`
+      },
+      '2-4': {
+        title: `Basic Differentiation Rules`, kind: `Computation`,
+        summary: `Derivatives of power, exponential, logarithmic, and trig functions are the building blocks for all later rules.`,
+        example: `d/dx(3x⁴−2eˣ+ln x)=12x³−2eˣ+1/x.`,
+        pitfall: `d/dx(aˣ)=aˣ ln a, not aˣ; d/dx(log_a x)=1/(x ln a), not 1/x.`
+      },
+      '2-5': {
+        title: `Product & Quotient Rules`, kind: `Computation`,
+        summary: `Products and quotients cannot be differentiated term by term; use the product or quotient rule.`,
+        example: `d/dx(x²eˣ)=2xeˣ+x²eˣ=xeˣ(x+2).`,
+        pitfall: `In the quotient rule the numerator is low·high′ − high·low′; do not forget to square the denominator.`
+      },
+      '3-1': {
+        title: `Chain Rule`, kind: `Computation`,
+        summary: `Differentiate the outer function and multiply by the derivative of the inner function. Repeat for every layer.`,
+        example: `d/dx sin(3x²)=6x cos(3x²).`,
+        pitfall: `Multiply by the inner derivative at every layer; do not miss the innermost factor.`
+      },
+      '3-2': {
+        title: `Implicit Differentiation & Second Derivatives`, kind: `Computation`,
+        summary: `Differentiate both sides with respect to x, treating y as a function of x, so each y-term produces dy/dx.`,
+        example: `From x²+y²=25, dy/dx=−x/y and at (3,4) it equals −3/4.`,
+        pitfall: `Always multiply by dy/dx when differentiating y; for the second derivative, substitute the first derivative expression.`
+      },
+      '3-3': {
+        title: `Derivative of an Inverse Function`, kind: `Theorem`,
+        summary: `The derivative of an inverse at an output value is the reciprocal of f′ at the corresponding input.`,
+        example: `f(x)=x³+x gives f(1)=2 and f′(1)=4, so (f⁻¹)′(2)=1/4.`,
+        pitfall: `The input a is an output value of f; the denominator f′(f⁻¹(a)) must not be 0.`
+      },
+      '3-4': {
+        title: `Derivatives of Inverse Trig Functions`, kind: `Computation`,
+        summary: `Know arcsin, arccos, and arctan formulas; arccos differs from arcsin by a minus sign.`,
+        example: `d/dx arctan(2x)=2/(1+4x²).`,
+        pitfall: `arcsin and arccos differ by a negative sign; check the domain of the square root.`
+      },
+      '3-5': {
+        title: `Higher-Order Derivatives`, kind: `Concept`,
+        summary: `The second derivative is the derivative of f′; in motion it represents acceleration.`,
+        example: `If f(x)=x⁴, then f′=4x³ and f″=12x².`,
+        pitfall: `f″ is not f squared; in physics, s″ is acceleration, not velocity.`
+      },
+      '4-1': {
+        title: `Interpreting Derivatives in Context`, kind: `Application`,
+        summary: `A derivative is an output rate per input unit. Contextual answers must include quantities and units in a sentence.`,
+        example: `V′(5)=3 means that at t=5 minutes, the volume is increasing at 3 liters per minute.`,
+        pitfall: `Write a complete sentence with units; do not just state the number.`
+      },
+      '4-2': {
+        title: `Straight-Line Motion: Position, Velocity, Acceleration`, kind: `Application`,
+        summary: `Position, velocity, and acceleration are linked by differentiation. Speeding up occurs when v and a have the same sign.`,
+        example: `For s(t)=t³−6t²+9t, at t=2 we have v=−3 and a=0, so speed is 3 and it is neither speeding up nor slowing down.`,
+        pitfall: `Slowing down does not mean v<0; check whether v and a have opposite signs. Total distance integrates |v|.`
+      },
+      '4-3': {
+        title: `Related Rates`, kind: `Application`,
+        summary: `Write an equation relating the variables, then differentiate both sides with respect to time t.`,
+        example: `For A=πr², dA/dt=2πr(dr/dt); at r=5 and dr/dt=2, dA/dt=20π.`,
+        pitfall: `Differentiate with respect to t before substituting values; do not treat changing quantities as constants.`
+      },
+      '4-4': {
+        title: `Linearization & Concavity Error`, kind: `Application`,
+        summary: `Use the tangent line to approximate a function; concavity tells whether the estimate is high or low.`,
+        example: `√4.1≈2+0.1/4=2.025; since √x is concave down, this is an overestimate.`,
+        pitfall: `f″>0 gives an underestimate; f″<0 gives an overestimate. Check concavity first.`
+      },
+      '4-5': {
+        title: `L'Hôpital's Rule`, kind: `Theorem`,
+        summary: `For 0/0 or ∞/∞ indeterminate forms, differentiate numerator and denominator separately and take the limit again.`,
+        example: `lim x→0 sin x/x is 0/0, so differentiate to cos x/1 and get 1.`,
+        pitfall: `On FRQs, never write =0/0; state that numerator and denominator each tend to 0 and verify the conditions first.`
+      },
+      '5-1': {
+        title: `Mean Value Theorem & Rolle's Theorem`, kind: `Theorem`,
+        summary: `MVT guarantees a point where the tangent slope equals the secant slope. Rolle is the case f(a)=f(b), giving f′(c)=0.`,
+        example: `For f(x)=x² on [0,2], MVT gives 2c=(4−0)/2=2, so c=1.`,
+        pitfall: `Always state continuity on [a,b] and differentiability on (a,b); c lies in the open interval.`
+      },
+      '5-2': {
+        title: `Extreme Value Theorem & Critical Points`, kind: `Theorem`,
+        summary: `A continuous function on a closed interval attains an absolute max and min; only critical points and endpoints can be candidates.`,
+        example: `For f(x)=x³−3x on [−2,2], test x=−2,−1,1,2; the max is 2 and the min is −2.`,
+        pitfall: `Endpoints can be extrema; a critical point does not always give an extremum (e.g. x³ at 0).`
+      },
+      '5-3': {
+        title: `First Derivative Test`, kind: `Graphs`,
+        summary: `The sign of f′ determines monotonicity; +→− gives a local max, and −→+ gives a local min.`,
+        example: `For f(x)=x³−3x, f′=3(x−1)(x+1) changes +→− at −1 and −→+ at 1.`,
+        pitfall: `Build a sign chart after finding critical points; f′=0 without a sign change is not a local extremum.`
+      },
+      '5-4': {
+        title: `Second Derivative Test: Concavity & Inflection`, kind: `Graphs`,
+        summary: `f″ controls concavity; at a critical point, f″ can quickly identify a local max or min.`,
+        example: `For f(x)=x⁴ at 0, f′=0 and f″=0, so the test is inconclusive even though there is a local min.`,
+        pitfall: `f″=0 does not automatically mean an inflection point; concavity must actually change.`
+      },
+      '5-5': {
+        title: `Reading f from the Graph of f′`, kind: `Graphs`,
+        summary: `The y-value of f′ is the slope of f. Positivity of f′ gives increasing f, and rising f′ gives concave-up f.`,
+        example: `If f′ crosses from negative to positive at x=2, f has a local minimum there; if f′ changes from decreasing to increasing, f has an inflection point.`,
+        pitfall: `The y-value of f′ is a slope, not a function value; f′<0 does not mean f<0.`
+      },
+      '5-6': {
+        title: `Optimization`, kind: `Application`,
+        summary: `Define the objective and constraint, determine the domain, compare critical points and endpoints, and answer in a sentence.`,
+        example: `With 100 m of fencing, the largest rectangular area is 25×25=625 m².`,
+        pitfall: `Do not stop at f′=0; closed-interval problems require comparing endpoints and critical points, with units.`
+      },
+      '6-1': {
+        title: `Riemann Sums & the Trapezoidal Rule`, kind: `Approximation`,
+        summary: `Rectangles or trapezoids approximate the area under a curve; finer partitions usually improve accuracy.`,
+        example: `With n=2 trapezoids on [0,2] for x², T₂=½[0+2(1)+4]=3.`,
+        pitfall: `Left/right sums may over- or underestimate depending on monotonicity; read which rule the question specifies.`
+      },
+      '6-2': {
+        title: `Definition & Properties of the Definite Integral`, kind: `Definition`,
+        summary: `A definite integral is the limit of Riemann sums and is a number; it satisfies linearity, additivity, and sign reversal.`,
+        example: `∫₀²(3x+1)dx=[3x²/2+x]₀²=8.`,
+        pitfall: `A definite integral is a number, while an indefinite integral is a family of functions; swapping limits changes the sign.`
+      },
+      '6-3': {
+        title: `Fundamental Theorem of Calculus (FTC 1 & 2)`, kind: `Theorem`,
+        summary: `FTC links differentiation and integration: differentiating an accumulation function recovers the integrand, and definite integrals use antiderivatives.`,
+        example: `d/dx ∫₀^{x²} sin t dt = 2x sin(x²).`,
+        pitfall: `Multiply by g′(x) when the upper limit is g(x); split or add a negative sign if the lower limit also varies.`
+      },
+      '6-4': {
+        title: `Indefinite Integrals & U-Substitution`, kind: `Computation`,
+        summary: `Substitution reverses the chain rule: match an inner function g(x) together with g′(x)dx.`,
+        example: `∫2x(x²+1)³dx=(x²+1)⁴/4+C.`,
+        pitfall: `Substitute back to x for indefinite integrals; for definite integrals also change the limits.`
+      },
+      '6-5': {
+        title: `Long Division & Completing the Square`, kind: `Computation`,
+        summary: `Use long division for improper rational functions; complete the square for quadratics to enable u-sub or inverse trig forms.`,
+        example: `(x²+1)/(x+1)=x−1+2/(x+1).`,
+        pitfall: `Compare degrees first; only proper rational functions can go directly to partial fractions or square completion.`
+      },
+      '6-6': {
+        title: `Integration by Parts (BC Only)`, kind: `Computation`,
+        summary: `Useful for products such as polynomial×exponential/trig/log; choose u so that du simplifies.`,
+        example: `∫x eˣ dx = x eˣ − eˣ + C.`,
+        pitfall: `Choose u using LIPET; in the tabular method, remember alternating signs.`
+      },
+      '6-7': {
+        title: `Linear Partial Fractions (BC Only)`, kind: `Computation`,
+        summary: `Decompose a proper rational function into simpler fractions; only non-repeated linear factors are required.`,
+        example: `1/((x−1)(x+2)) = ⅓[1/(x−1) − 1/(x+2)].`,
+        pitfall: `Only non-repeated linear factors are in scope; use long division first if the fraction is improper.`
+      },
+      '6-8': {
+        title: `Improper Integrals (BC Only)`, kind: `Theorem`,
+        summary: `Infinite intervals or unbounded integrands must be written as limits; p-test and comparison are the main tools.`,
+        example: `∫₁^∞ 1/x² dx=1 converges (p=2), while ∫₁^∞ 1/x dx diverges (p=1).`,
+        pitfall: `Always write the limit definition; never plug in ∞ directly. Split at an unbounded interior point.`
+      },
+      '7-1': {
+        title: `Modeling with Differential Equations & Verification`, kind: `Concept`,
+        summary: `Write rates as equations involving x and y; verify a proposed solution in both the DE and the initial condition.`,
+        example: `y=Ce^{2x} satisfies y′=2y; y(0)=3 gives y=3e^{2x}.`,
+        pitfall: `A full verification checks both the differential equation and the initial value; C is fixed by the initial condition.`
+      },
+      '7-2': {
+        title: `Drawing & Matching Slope Fields`, kind: `Graphs`,
+        summary: `At each grid point draw a short segment with slope f(x,y); solution curves are tangent to the field.`,
+        example: `For y′=x+y, the slope at (0,1) and (1,0) is both 1, but the surrounding field differs.`,
+        pitfall: `A slope field is not the graph of a function; match local slopes, not overall shape guesses.`
+      },
+      '7-3': {
+        title: `Euler's Method (BC Only)`, kind: `Numerical`,
+        summary: `Step along the tangent line using the current slope; smaller step sizes usually improve accuracy.`,
+        example: `For y′=x+y, y(0)=1, Δx=0.5, y₁=1+0.5(0+1)=1.5.`,
+        pitfall: `Use the slope at the current point, not the next point; smaller Δx means more accuracy but more steps.`
+      },
+      '7-4': {
+        title: `Separation of Variables`, kind: `Computation`,
+        summary: `Move y-terms with dy and x-terms with dx, integrate both sides, then apply the initial condition.`,
+        example: `dy/dx=xy gives y=Ce^{x²/2}; y(0)=2 gives y=2e^{x²/2}.`,
+        pitfall: `Add only one constant C after integrating; use the initial condition to find the particular solution.`
+      },
+      '7-5': {
+        title: `Exponential Growth & Decay Models`, kind: `Application`,
+        summary: `When the rate is proportional to the amount, the solution is exponential; k>0 grows, k<0 decays.`,
+        example: `y′=0.03y with y(0)=200 gives y=200e^{0.03t}.`,
+        pitfall: `k>0 means growth and k<0 means decay; do not omit the initial constant C.`
+      },
+      '7-6': {
+        title: `Logistic Model (BC Only)`, kind: `Application`,
+        summary: `Growth accelerates while P<L/2 and slows as P approaches carrying capacity L; maximum growth occurs at P=L/2.`,
+        example: `If L=1000, the population grows fastest at P=500, not at P=1000.`,
+        pitfall: `Maximum growth occurs at P=L/2, not P=L; L is the carrying capacity.`
+      },
+      '8-1': {
+        title: `Average Value of a Function`, kind: `Application`,
+        summary: `Average value is total accumulation divided by interval length, not the average of endpoint values.`,
+        example: `The average of x² on [0,3] is (1/3)∫₀³x²dx=3.`,
+        pitfall: `The denominator is b−a; do not confuse average value with average rate of change.`
+      },
+      '8-2': {
+        title: `Integration in Kinematics`, kind: `Application`,
+        summary: `Integrating velocity gives displacement; integrating speed gives total distance, which requires splitting at zeros of v.`,
+        example: `For v(t)=t−2 on [0,3], displacement is −1.5 and total distance is 2.5.`,
+        pitfall: `Displacement can be negative, total distance cannot; integrate |v| piecewise.`
+      },
+      '8-3': {
+        title: `Net Change Theorem`, kind: `Theorem`,
+        summary: `The integral of a rate equals net change; inflow minus outflow gives net accumulation.`,
+        example: `Inflow 5 L/min and outflow 3 L/min for 10 minutes give a net increase of 20 L.`,
+        pitfall: `Net change is not total amount; integrate inflow and outflow separately and subtract.`
+      },
+      '8-4': {
+        title: `Area Between Curves`, kind: `Application`,
+        summary: `Find intersections first, then integrate top minus bottom (dx) or right minus left (dy).`,
+        example: `The area between y=x and y=x² on [0,1] is ∫₀¹(x−x²)dx=1/6.`,
+        pitfall: `Determine which curve is on top/right; integrating without absolute value may give signed area.`
+      },
+      '8-5': {
+        title: `Volume by Cross-Sections`, kind: `Application`,
+        summary: `Volume accumulates cross-sectional area: V=∫A(x)dx, using the correct geometry formula.`,
+        example: `A semicircular cross-section with diameter s has area πs²/8.`,
+        pitfall: `Check whether s is a side, radius, or diameter; a semicircle with diameter s has area πs²/8, not πs²/4.`
+      },
+      '8-6': {
+        title: `Disc & Washer Methods`, kind: `Application`,
+        summary: `Rotating around an axis produces discs or washers; volume integrates outer radius squared minus inner radius squared.`,
+        example: `Rotating y=√x around the x-axis on [0,4] gives V=π∫₀⁴x dx=8π.`,
+        pitfall: `For axes other than the coordinate axes, write radii as distances to the rotation axis; square R and r before subtracting.`
+      },
+      '8-7': {
+        title: `Arc Length of a Smooth Plane Curve (BC Only)`, kind: `Application`,
+        summary: `Slice the curve into small segments and accumulate by the Pythagorean theorem.`,
+        example: `For f(x)=x^{3/2} on [0,2], substitute f′(x)=(3/2)√x into the arc length formula.`,
+        pitfall: `The radicand is 1+(dy/dx)², not 1+dy/dx; simplify before integrating.`
+      },
+      '9-1': {
+        title: `First & Second Derivatives of Parametric Equations`, kind: `Computation`,
+        summary: `Differentiate x and y with respect to t, then divide dy/dt by dx/dt; for the second derivative, divide d/dt(dy/dx) by dx/dt.`,
+        example: `For x=t², y=t³: dy/dx=3t/2 and d²y/dx²=3/(4t).`,
+        pitfall: `The second derivative is not (d²y/dt²)/(d²x/dt²); divide by dx/dt once more.`
+      },
+      '9-2': {
+        title: `Arc Length of a Parametric Curve`, kind: `Application`,
+        summary: `Accumulate speed √((dx/dt)²+(dy/dt)²) over the parameter interval.`,
+        example: `For x=cos t, y=sin t on [0,2π], speed is 1 and arc length is 2π.`,
+        pitfall: `The integrand is speed, not slope; check whether the parameter traces the curve once.`
+      },
+      '9-3': {
+        title: `Vector-Valued Functions & Planar Motion`, kind: `Application`,
+        summary: `r(t) gives position; r′ gives velocity vector, r″ gives acceleration vector, and |v| gives speed.`,
+        example: `r(t)=(t,t²) gives v=(1,2t) and speed √(1+4t²).`,
+        pitfall: `Velocity is a vector and speed is a scalar; total distance integrates speed, not the velocity vector.`
+      },
+      '9-4': {
+        title: `Derivatives & Tangents of Polar Curves`, kind: `Computation`,
+        summary: `Convert x=r cosθ, y=r sinθ and use parametric dy/dx; horizontal/vertical tangents come from dy/dθ=0 or dx/dθ=0.`,
+        example: `For r=1+cosθ at θ=π/2, compute dx/dθ and dy/dθ first, then take their ratio.`,
+        pitfall: `Do not use r′/r as the slope; for horizontal tangents require dy/dθ=0 and dx/dθ≠0 (and vice versa).`
+      },
+      '9-5': {
+        title: `Area Enclosed by Polar Curves`, kind: `Application`,
+        summary: `Use A=½∫r²dθ; between two curves, integrate ½(R²−r²).`,
+        example: `r=2cosθ is a circle of radius 1, with area π.`,
+        pitfall: `The factor ½ matters; find intersection angles and subtract inner r² from outer R².`
+      },
+      '10-1': {
+        title: `Sequences & Convergence of Series`, kind: `Concept`,
+        summary: `A series converges when its partial sums approach a limit; a_n→0 is necessary but not sufficient.`,
+        example: `Σ1/2ⁿ has partial sums approaching 1, while Σ1/n diverges even though 1/n→0.`,
+        pitfall: `Do not conclude convergence from a_n→0; use it only to prove divergence when a_n↛0.`
+      },
+      '10-2': {
+        title: `Geometric Series`, kind: `Formula`,
+        summary: `Each term is the previous term times r; converges when |r|<1 with sum a/(1−r).`,
+        example: `3+1+1/3+… has a=3, r=1/3, sum 9/2.`,
+        pitfall: `a is the first term; when |r|≥1 the series diverges, so a/(1−r) does not apply.`
+      },
+      '10-3': {
+        title: `Convergence Test Toolbox`, kind: `Tool`,
+        summary: `First check a_n→0, then choose a test by the form of the series. The cards below are a quick decision guide.`,
+        example: `Σ1/n² converges (p=2>1); Σ1/n diverges (p=1).`,
+        pitfall: `Do not jump straight to the Ratio Test; start with the nth-Term Test and match the series form.`
+      },
+      '10-4': {
+        title: `Alternating Series Test & Error Bound`, kind: `Theorem`,
+        summary: `If b_n decreases to 0, the alternating series converges; the truncation error is at most the first omitted term.`,
+        example: `Σ(−1)ⁿ/n converges; using n terms, the error is at most 1/(n+1).`,
+        pitfall: `AST proves convergence, not absolute convergence; the error bound is the next unused term.`
+      },
+      '10-5': {
+        title: `Ratio Test`, kind: `Theorem`,
+        summary: `Best for factorials, exponentials, and product-like terms; L<1 gives absolute convergence, L>1 divergence.`,
+        example: `For Σn!/10ⁿ, the ratio tends to ∞, so the series diverges.`,
+        pitfall: `L=1 is inconclusive; use absolute values and switch to another test (e.g. p-series).`
+      },
+      '10-6': {
+        title: `Absolute & Conditional Convergence`, kind: `Concept`,
+        summary: `Absolute convergence means Σ|a_n| converges; conditional convergence means Σa_n converges but Σ|a_n| diverges.`,
+        example: `Σ(−1)ⁿ/n is conditionally convergent; Σ(−1)ⁿ/n² is absolutely convergent.`,
+        pitfall: `Conditional convergence is still convergence; only the absolute-value series diverges.`
+      },
+      '10-7': {
+        title: `Taylor Polynomials & Maclaurin Series`, kind: `Formula`,
+        summary: `Approximate a function near x=a with a polynomial; a Maclaurin series is a Taylor series centered at 0.`,
+        example: `The third-degree Maclaurin polynomial for eˣ is 1+x+x²/2+x³/6.`,
+        pitfall: `Match factorials with powers; Taylor approximations are local, not global identities.`
+      },
+      '10-8': {
+        title: `Four Essential Maclaurin Series`, kind: `Formula`,
+        summary: `Memorize eˣ, sin x, cos x, and 1/(1−x) together with their intervals of convergence.`,
+        example: `e^0.1≈1+0.1+0.005+0.0001667.`,
+        pitfall: `1/(1−x) converges only for |x|<1; after substitution, recheck the interval and endpoints.`
+      },
+      '10-9': {
+        title: `Lagrange Error Bound`, kind: `Theorem`,
+        summary: `Bound Taylor approximation error using an upper bound M on the next derivative over the interval.`,
+        example: `For a 3rd-degree approximation of e^0.1, error ≤ e^{0.1}(0.1)⁴/4!.`,
+        pitfall: `M is the maximum of |f^{(n+1)}| on the interval, not the value at the center.`
+      },
+      '10-10': {
+        title: `Radius & Interval of Convergence`, kind: `Theorem`,
+        summary: `Find the radius R by ratio/root test, then test both endpoints separately in the original series.`,
+        example: `Σxⁿ/n has R=1; x=1 diverges, x=−1 converges, so the interval is [−1,1).`,
+        pitfall: `The radius only gives an open interval; endpoints always require separate checks.`
+      },
+      '10-11': {
+        title: `Term-by-Term Differentiation, Integration & Substitution`, kind: `Computation`,
+        summary: `Inside the interval of convergence, a power series may be differentiated or integrated term by term; substitution creates new series.`,
+        example: `From 1/(1−x)=Σxⁿ, differentiate to get 1/(1−x)²=Σn x^{n−1}.`,
+        pitfall: `Recheck endpoints after term-by-term operations; substituting u=… changes the convergence interval.`
+      }
+    };
+
+    const I18N_LABELS = {
+      'AST 条件': `AST conditions`, 'FTC 1': `FTC 1`, 'FTC 2': `FTC 2`, 'IVT': `IVT`,
+      'LIPET 选择顺序': `LIPET priority`, 'M 的含义': `Meaning of M`, 'MVT': `MVT`, 'Rolle': `Rolle`,
+      'U-Substitution': `U-Substitution`, 'p-判别': `p-test`, '一点的导数': `Derivative at a point`,
+      '一阶导数': `First derivative`, '三角函数链式': `Trig chain rule`, '两曲线之间': `Between two curves`,
+      '中点黎曼和': `Midpoint Riemann sum`, '临界点': `Critical points`, '乘积法则': `Product rule`,
+      '二阶导数': `Second derivative`, '二阶测试': `Second derivative test`, '位移': `Displacement`,
+      '体积': `Volume`, '余弦与几何级数': `Cosine & geometric series`, '候选点': `Candidates`,
+      '关键对应': `Key links`, '净变化': `Net change`, '凹凸性': `Concavity`,
+      '分离变量': `Separate variables`, '分解形式': `Decomposition`, '分部积分': `Integration by parts`,
+      '切线斜率': `Slope of tangent`, '判定': `Conclusion`, '化为真分式': `Proper fraction form`,
+      '半衰期/倍增期': `Half-life / doubling time`, '单位': `Units`, '单曲线面积': `Single-curve area`,
+      '单调性': `Monotonicity`, '参数弧长': `Parametric arc length`, '双侧极限存在': `Two-sided limit exists`,
+      '反三角导数': `Inverse trig derivatives`, '反函数求导': `Inverse function derivative`,
+      '反正切': `Arctangent`, '发散条件': `Divergence condition`, '可去间断点': `Removable discontinuity`,
+      '商法则': `Quotient rule`, '圆盘法': `Disc method`, '垂直渐近线': `Vertical asymptote`,
+      '垫圈法': `Washer method`, '基本性质': `Basic properties`, '增量形式': `h-increment form`,
+      '夹逼定理': `Squeeze Theorem`, '定积分定义': `Definite integral definition`,
+      '对 x 积分': `Integrate with respect to x`, '对 y 积分': `Integrate with respect to y`,
+      '对数与三角': `Log & trig`, '常见截面': `Common cross-sections`,
+      '幂、指数、对数': `Power, exponential, log`, '平均值': `Average value`,
+      '平均变化率 AROC': `Average rate of change`, '弧长': `Arc length`,
+      '必要不充分': `Necessary, not sufficient`, '总路程': `Total distance`,
+      '拉格朗日余项': `Lagrange remainder`, '指数与三角': `Exponential & trig`,
+      '指数模型': `Exponential model`, '收敛区间': `Interval of convergence`,
+      '收敛半径': `Radius of convergence`, '斜率': `Slope`, '有理化示例': `Rationalization`,
+      '未定式': `Indeterminate form`, '条件收敛': `Conditional convergence`,
+      '极值与拐点': `Extrema & inflection`, '极值判定': `Extrema test`,
+      '极限记号': `Limit notation`, '梯形法则': `Trapezoidal Rule`,
+      '横坐标更新': `Update x-coordinate`, '比值判别': `Ratio Test`,
+      '水平渐近线': `Horizontal asymptote`, '求和': `Sum`, '泰勒多项式': `Taylor polynomial`,
+      '物理意义': `Physical meaning`, '瞬时变化率 IROC': `Instantaneous rate of change`,
+      '示例': `Example`, '第 n 项发散判别': `nth-Term Divergence Test`,
+      '约去公因子': `Cancel common factor`, '约束下的目标函数': `Objective under constraint`,
+      '线性近似': `Linearization`, '结果': `Result`, '解与最大增长点': `Solution & peak growth`,
+      '误差界': `Error bound`, '转换': `Conversion`, '运动关系': `Motion relations`,
+      '进出模型': `Inflow / outflow model`, '连续三条件': `Three continuity conditions`,
+      '连续不一定可导': `Continuity does not imply differentiability`, '迭代公式': `Iteration formula`,
+      '逐项求导': `Term-by-term derivative`, '逐项积分': `Term-by-term integral`,
+      '速率与路程': `Speed & distance`, '逻辑关系': `Logical relation`,
+      '逻辑斯蒂方程': `Logistic equation`, '部分和': `Partial sums`, '配方': `Complete the square`,
+      '重要极限': `Special limits`, '链式关系': `Chain relation`, '链式法则': `Chain Rule`,
+      '隐函数求导': `Implicit differentiation`, '验证解': `Verify solution`,
+      '高估/低估': `Overestimate / underestimate`, '麦克劳林': `Maclaurin`
+    };
+
+    const I18N_TOOLBOX = [
+      { name: `nth-Term Divergence`, when: `Check first; if aₙ does not approach 0, the series diverges.`, result: `aₙ↛0 → divergent` },
+      { name: `Geometric Series`, when: `Ratio between consecutive terms is constant.`, result: `|r|<1 → sum a/(1−r)` },
+      { name: `p-Series`, when: `Form Σ1/n^p.`, result: `p>1 converges; p≤1 diverges` },
+      { name: `Integral Test`, when: `Positive, decreasing terms from f(n).`, result: `Σf(n) and ∫f(x)dx share convergence` },
+      { name: `Direct Comparison`, when: `Bound by a series with known behavior.`, result: `smaller convergent ⇒ larger convergent; larger divergent ⇒ smaller divergent` },
+      { name: `Limit Comparison`, when: `Same order as a known series.`, result: `positive finite limit ⇒ same convergence` },
+      { name: `Alternating Series`, when: `Terms alternate, decrease, and approach 0.`, result: `Convergent; error ≤ next term` },
+      { name: `Ratio Test`, when: `Factorials, exponentials, or products.`, result: `L<1 absolute conv.; L>1 diverges; L=1 inconclusive` },
+      { name: `Root Test`, when: `nth powers or complex exponents.`, result: `L<1 absolute conv.; L>1 diverges; L=1 inconclusive` },
+      { name: `Absolute / Conditional`, when: `Check Σ|aₙ| first.`, result: `Absolute ⇒ convergent; conditional = convergent but Σ|aₙ| diverges` }
+    ];
+
+    const I18N_UI = {
+      bcOnly: [`BC专属`, `BC Only`],
+      abShared: [`AB / BC 共同`, `AB / BC Shared`],
+      frq: [`FRQ高频`, `High-Freq FRQ`],
+      bcUnit: [`BC 专属单元`, `BC Only Unit`],
+      abUnit: [`AB / BC 共同单元`, `AB / BC Shared Unit`],
+      weight: [`权重`, `Weight`],
+      expandAll: [`全部展开`, `Expand All`],
+      collapse: [`收起`, `Collapse`],
+      collapseAll: [`收起全部`, `Collapse All`],
+      formulas: [`核心公式`, `Core Formulas`],
+      example: [`典型例题`, `Worked Example`],
+      pitfall: [`易错提醒`, `Common Pitfall`],
+      note: [`注意：`, `Note:`],
+      conceptOnly: [`本知识点以概念理解为主。`, `This topic focuses on conceptual understanding.`],
+      unitIndex: [`单元索引`, `Unit Index`],
+      done: [`已完成`, `completed`],
+      unitsDone: [`个单元`, `units`],
+      topics: [`个知识点`, `topics`],
+      resetConfirm: [`确定要清除本机保存的全部学习进度吗？此操作不可撤销。`, `Clear all learning progress saved in this browser? This cannot be undone.`],
+      toastDone: [`已标记为完成`, `Marked complete`],
+      toastUndone: [`已取消完成标记`, `Completion removed`],
+      toastReset: [`学习进度已重置`, `Progress reset`],
+      toastNoProgress: [`当前还没有学习记录`, `No progress to reset`],
+      toastStorage: [`浏览器未允许本地存储，本次进度不会保存`, `Local storage unavailable; progress will not be saved`],
+      toastAllDone: [`全部知识点已完成`, `All topics complete`],
+      toastReview: [`全部知识点已完成，建议闭卷复习薄弱单元。`, `All topics complete. Review your weakest units without notes.`],
+      hint0: [`从 Unit 1 开始，先建立极限的直觉。`, `Start with Unit 1 and build intuition for limits.`],
+      hint1: [`已经起步了，继续把极限与求导的基础打牢。`, `Good start. Strengthen limits and differentiation fundamentals.`],
+      hint2: [`基础正在成形，下一步重点攻克导数的分析与应用。`, `The foundation is forming. Focus on analytical and contextual applications.`],
+      hint3: [`已进入积分与微分方程，注意把公式和实际情境连起来。`, `You are in integration and differential equations. Connect formulas to context.`],
+      hint4: [`最后阶段，集中复习级数判别与泰勒展开。`, `Final stretch: review convergence tests and Taylor expansions.`],
+      hint5: [`全部完成。建议回头做一次闭卷公式默写与错题重做。`, `All done. Try a closed-book formula review and redo missed examples.`]
+    };
+
+    const STORAGE_KEY = 'ap-calculus-study-atlas-progress-v1';
+    const ALL_POINTS = COURSE.flatMap(unit => unit.points.map(point => ({ ...point, unit })));
+    const POINT_BY_ID = new Map(ALL_POINTS.map(point => [point.id, point]));
+
+    const validPointIds = new Set(ALL_POINTS.map(point => point.id));
+    const state = {
+      completed: new Set([...loadProgress()].filter(id => validPointIds.has(id))),
+      filter: 'all',
+      query: '',
+      open: new Set()
+    };
+
+    const els = {
+      courseGrid: document.getElementById('courseGrid'),
+      unitNav: document.getElementById('unitNav'),
+      units: document.getElementById('unitsContainer'),
+      empty: document.getElementById('emptyState'),
+      search: document.getElementById('searchInput'),
+      resultCount: document.getElementById('resultCount'),
+      expandAll: document.getElementById('expandAllBtn'),
+      headerBar: document.getElementById('headerProgressBar'),
+      headerText: document.getElementById('headerProgressText'),
+      ring: document.getElementById('progressRing'),
+      percent: document.getElementById('progressPercent'),
+      done: document.getElementById('progressDone'),
+      hint: document.getElementById('progressHint'),
+      unitCount: document.getElementById('progressUnitCount'),
+      nextTitle: document.getElementById('nextCardTitle'),
+      nextBtn: document.getElementById('nextCardBtn'),
+      continueBtn: document.getElementById('continueBtn'),
+      reset: document.getElementById('resetBtn'),
+      toTop: document.getElementById('toTop'),
+      toast: document.getElementById('toast'),
+      bcStat: document.getElementById('bcStatCount'),
+      frqStat: document.getElementById('frqStatCount'),
+      totalStat: document.getElementById('totalStatCount')
+    };
+
+    function escapeHtml(value = '') {
+      return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+    }
+
+    function escapeAttr(value = '') {
+      return escapeHtml(value);
+    }
+
+    function tUi(key) {
+      const pair = I18N_UI[key] || [key, key];
+      return pair[0] + ' / ' + pair[1];
+    }
+
+    function tInline(zh, en) {
+      const z = escapeHtml(zh);
+      const e = escapeHtml(en || zh);
+      if (en && en !== zh) return `${z}<span class="i18n-sep"> / ${e}</span>`;
+      return z;
+    }
+
+    function biSpan(zh, en = '') {
+      if (en && en !== zh) {
+        return `<span class="bi-zh">${escapeHtml(zh)}</span><span class="bi-en">${escapeHtml(en)}</span>`;
+      }
+      return `<span class="bi-zh">${escapeHtml(zh)}</span>`;
+    }
+
+    function pointTitleEn(point) {
+      return I18N_POINTS[point.id]?.title || point.title;
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return new Set(raw ? JSON.parse(raw) : []);
+      } catch (error) {
+        return new Set();
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.completed]));
+      } catch (error) {
+        showToast(tUi('toastStorage'));
+      }
+    }
+
+    function badgeHtml(zh, en, cls) {
+      return `<span class="badge ${cls}">${tInline(zh, en)}</span>`;
+    }
+
+    function tagHtml(point) {
+      const tr = I18N_POINTS[point.id] || {};
+      const tags = [{ zh: point.kind, en: tr.kind || point.kind, cls: 'badge-neutral' }];
+      if (point.bc) tags.push({ zh: 'BC专属', en: 'BC Only', cls: 'badge-bc' });
+      if (point.frq) tags.push({ zh: 'FRQ高频', en: 'High-Freq FRQ', cls: 'badge-frq' });
+      return tags.map(tag => badgeHtml(tag.zh, tag.en, tag.cls)).join('');
+    }
+
+    function renderCourseMap() {
+      els.courseGrid.innerHTML = COURSE.map(unit => {
+        const done = unit.points.filter(point => state.completed.has(point.id)).length;
+        const total = unit.points.length;
+        const percent = total ? Math.round(done / total * 100) : 0;
+        const typeBadge = unit.bc
+          ? badgeHtml('BC专属', 'BC Only', 'badge-bc')
+          : badgeHtml('AB / BC', 'AB / BC', 'badge-ab');
+        const frqBadge = unit.frq ? badgeHtml('FRQ高频', 'High-Freq FRQ', 'badge-frq') : '';
+        const mainTitle = escapeHtml(unit.en);
+        const subTitle = escapeHtml(unit.zh);
+        return `
+          <button class="course-card" type="button" data-target="${unit.id}" style="--unit-color:${unit.color};--unit-soft:${unit.soft};" aria-label="Unit ${unit.num}">
+            <span class="course-num">${unit.num}</span>
+            <span class="course-main">
+              <strong>${mainTitle}</strong>
+              <span>${subTitle}</span>
+            </span>
+            <span class="course-meta">
+              <span class="weight">${escapeHtml(unit.weight)}</span>
+              <span class="course-tags">${typeBadge}${frqBadge}</span>
+            </span>
+            <span class="course-progress">
+              <span class="mini-bar"><span data-unit-bar="${unit.id}" style="width:${percent}%"></span></span>
+              <small data-unit-progress="${unit.id}">${done}/${total}</small>
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderUnitNav() {
+      els.unitNav.innerHTML = `
+        <p class="unit-nav-title">${escapeHtml(tUi('unitIndex'))}</p>
+        ${COURSE.map(unit => `
+          <a href="#${unit.id}" data-nav-unit="${unit.id}" style="--unit-color:${unit.color}" title="${escapeHtml(unit.en)}">
+            <span class="nav-num">U${String(unit.num).padStart(2, '0')}</span>
+            <span class="nav-label">${escapeHtml(unit.zh)}</span>
+            <span class="nav-dot"></span>
+          </a>
+          ${unit.num === 8 ? '<div class="nav-divider" aria-hidden="true"></div>' : ''}
+        `).join('')}
+      `;
+    }
+
+    function formulaHtml(item) {
+      return `
+        <div class="formula-row">
+          ${item.label ? `<span class="formula-label">${tInline(item.label, I18N_LABELS[item.label] || item.label)}</span>` : ''}
+          <span class="math math-block" data-tex="${escapeAttr(item.tex)}">${escapeHtml(item.tex)}</span>
+        </div>
+      `;
+    }
+
+    function toolboxHtml(items = []) {
+      return `<div class="toolbox-grid">${items.map((item, index) => {
+        const en = I18N_TOOLBOX[index] || item;
+        return `
+          <div class="test-card">
+            <strong>${tInline(item.name, en.name)}</strong>
+            <span>${tInline(item.when + ' ' + item.result, en.when + ' ' + en.result)}</span>
+          </div>
+        `;
+      }).join('')}</div>`;
+    }
+
+    function renderPoint(point, index) {
+      const tr = I18N_POINTS[point.id] || {};
+      const title = biSpan(point.title, tr.title || point.title);
+      const summary = biSpan(point.summary, tr.summary || '');
+      const example = biSpan(point.example, tr.example || '');
+      const pitfall = biSpan(point.pitfall, tr.pitfall || '');
+      const checkLabel = `标记 ${point.title} 为已完成 / Mark ${tr.title || point.title} as complete`;
+      const formulas = point.core && point.core.length
+        ? point.core.map(formulaHtml).join('')
+        : `<p>${escapeHtml(tUi('conceptOnly'))}</p>`;
+      return `
+        <article class="kp-card${state.completed.has(point.id) ? ' completed' : ''}" id="point-${point.id}" data-point-id="${point.id}" data-bc="${point.bc}" data-frq="${point.frq}">
+          <div class="kp-head">
+            <label class="kp-check" title="${escapeAttr(tInline('标记为已完成', 'Mark as complete'))}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.2 4.2L19 6.5"/></svg>
+              <input type="checkbox" data-check-id="${point.id}" aria-label="${escapeAttr(checkLabel)}" ${state.completed.has(point.id) ? 'checked' : ''}>
+            </label>
+            <button class="kp-toggle" type="button" aria-expanded="false" aria-controls="body-${point.id}">
+              <span class="kp-index">${point.unit.num}.${String(index + 1).padStart(2, '0')}</span>
+              <span class="kp-title">${title}</span>
+              <span class="kp-tags">${tagHtml(point)}</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+          <div class="kp-body" id="body-${point.id}" hidden>
+            <p class="kp-summary">${summary}</p>
+            <div class="kp-panels">
+              <section class="panel formula-panel">
+                <h3 class="panel-title">${tInline('核心公式', 'Core Formulas')}</h3>
+                ${formulas}
+                ${point.toolbox ? toolboxHtml(point.toolbox) : ''}
+              </section>
+              <section class="panel example-panel">
+                <h3 class="panel-title">${tInline('典型例题', 'Worked Example')}</h3>
+                <p>${example}</p>
+                ${point.exampleTex ? `<div class="example-tex"><span class="math math-block" data-tex="${escapeAttr(point.exampleTex)}">${escapeHtml(point.exampleTex)}</span></div>` : ''}
+              </section>
+              <section class="panel pitfall-panel">
+                <h3 class="panel-title">${tInline('易错提醒', 'Common Pitfall')}</h3>
+                <p class="pitfall-text"><strong>${tInline('注意：', 'Note:')}</strong> ${pitfall}</p>
+              </section>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderUnits() {
+      els.units.innerHTML = COURSE.map(unit => {
+        const ui = I18N_UNITS[unit.num] || {};
+        const done = unit.points.filter(point => state.completed.has(point.id)).length;
+        const total = unit.points.length;
+        const percent = total ? Math.round(done / total * 100) : 0;
+        const typeBadge = unit.bc
+          ? badgeHtml('BC 专属单元', 'BC Only Unit', 'badge-bc')
+          : badgeHtml('AB / BC 共同单元', 'AB / BC Shared Unit', 'badge-ab');
+        const heading = `${escapeHtml(unit.en)}<small>${escapeHtml(unit.zh)}</small>`;
+        return `
+          <section class="unit-section" id="${unit.id}" data-unit-id="${unit.id}" style="--unit-color:${unit.color};--unit-soft:${unit.soft};">
+            <div class="unit-head">
+              <div class="unit-head-num">${unit.num}</div>
+              <div class="unit-head-main">
+                <div class="unit-head-kicker">
+                  <span>Unit ${unit.num}</span>
+                  <span>·</span>
+                  <span>${tInline('权重', 'Weight')} ${escapeHtml(unit.weight)}</span>
+                  <span>·</span>
+                  <span>${tInline(unit.focus, ui.focus || unit.focus)}</span>
+                </div>
+                <h2>${heading}</h2>
+                <p class="unit-goal">${biSpan(unit.goal, ui.goal || '')}</p>
+              </div>
+              <div class="unit-head-side">
+                <span class="unit-percent"><i></i><span data-unit-percent="${unit.id}">${percent}%</span></span>
+                <div class="unit-controls">
+                  <button type="button" data-unit-expand="${unit.id}">${tInline('全部展开', 'Expand All')}</button>
+                  <button type="button" data-unit-collapse="${unit.id}">${tInline('收起', 'Collapse')}</button>
+                </div>
+              </div>
+            </div>
+            <div class="kp-list">
+              ${unit.points.map((point, index) => renderPoint({ ...point, unit }, index)).join('')}
+            </div>
+          </section>
+        `;
+      }).join('');
+    }
+
+    function renderMath(scope = document) {
+      const nodes = scope.querySelectorAll('.math[data-tex]');
+      nodes.forEach(node => {
+        const tex = node.getAttribute('data-tex') || '';
+        if (window.katex) {
+          try {
+            window.katex.render(tex, node, { displayMode: true, throwOnError: false, strict: false });
+            node.classList.remove('math-raw');
+          } catch (error) {
+            node.textContent = tex;
+            node.classList.add('math-raw');
+          }
+        } else {
+          node.textContent = tex;
+          node.classList.add('math-raw');
+        }
+      });
+    }
+
+    function renderAll() {
+      renderCourseMap();
+      renderUnitNav();
+      renderUnits();
+      updateStats();
+      updateProgress();
+      renderMath();
+    }
+
+    function updateStats() {
+      const bcCount = ALL_POINTS.filter(point => point.bc).length;
+      const frqCount = ALL_POINTS.filter(point => point.frq).length;
+      if (els.bcStat) els.bcStat.textContent = bcCount;
+      if (els.frqStat) els.frqStat.textContent = frqCount;
+      if (els.totalStat) els.totalStat.textContent = ALL_POINTS.length;
+    }
+
+    function updateProgress() {
+      const total = ALL_POINTS.length;
+      const done = ALL_POINTS.filter(point => state.completed.has(point.id)).length;
+      const percent = total ? Math.round(done / total * 100) : 0;
+
+      if (els.ring) {
+        els.ring.style.setProperty('--p', percent);
+        els.ring.setAttribute('aria-valuenow', String(percent));
+      }
+      if (els.percent) els.percent.textContent = `${percent}%`;
+      if (els.headerBar) els.headerBar.style.width = `${percent}%`;
+      if (els.headerText) els.headerText.textContent = `${done} / ${total}`;
+      if (els.done) {
+        els.done.innerHTML = `${done} / ${total} <span class="i18n-sep">· 已完成 / completed</span>`;
+      }
+      if (els.unitCount) {
+        const completedUnits = COURSE.filter(unit => unit.points.every(point => state.completed.has(point.id))).length;
+        els.unitCount.innerHTML = `${completedUnits} / 10 <span class="i18n-sep">· 已完成单元 / units completed</span>`;
+      }
+      if (els.hint) els.hint.textContent = getProgressHint(percent);
+
+      COURSE.forEach(unit => {
+        const unitDone = unit.points.filter(point => state.completed.has(point.id)).length;
+        const unitTotal = unit.points.length;
+        const unitPercent = unitTotal ? Math.round(unitDone / unitTotal * 100) : 0;
+        document.querySelectorAll(`[data-unit-bar="${unit.id}"]`).forEach(node => { node.style.width = `${unitPercent}%`; });
+        document.querySelectorAll(`[data-unit-progress="${unit.id}"]`).forEach(node => { node.textContent = `${unitDone}/${unitTotal}`; });
+        document.querySelectorAll(`[data-unit-percent="${unit.id}"]`).forEach(node => { node.textContent = `${unitPercent}%`; });
+      });
+
+      const next = ALL_POINTS.find(point => !state.completed.has(point.id));
+      const nextTitlePlain = next
+        ? `Unit ${next.unit.num} · ${next.title} / ${pointTitleEn(next)}`
+        : tUi('toastAllDone');
+      if (els.nextTitle) {
+        els.nextTitle.innerHTML = next
+          ? `Unit ${next.unit.num} · ${tInline(next.title, pointTitleEn(next))}`
+          : tInline('全部知识点已完成', 'All topics complete');
+      }
+      els.nextBtn?.setAttribute('aria-label', nextTitlePlain);
+
+      document.querySelectorAll('.kp-card').forEach(card => {
+        const id = card.dataset.pointId;
+        const checkbox = card.querySelector('input[data-check-id]');
+        if (!checkbox) return;
+        const isDone = state.completed.has(id);
+        checkbox.checked = isDone;
+        card.classList.toggle('completed', isDone);
+      });
+    }
+
+    function getProgressHint(percent) {
+      const key = percent === 0 ? 'hint0'
+        : percent < 25 ? 'hint1'
+        : percent < 55 ? 'hint2'
+        : percent < 80 ? 'hint3'
+        : percent < 100 ? 'hint4'
+        : 'hint5';
+      return tUi(key);
+    }
+
+    function openCard(card) {
+      if (!card) return;
+      const button = card.querySelector('.kp-toggle');
+      const body = card.querySelector('.kp-body');
+      if (!button || !body) return;
+      card.classList.add('open');
+      if (card.dataset.pointId) state.open.add(card.dataset.pointId);
+      button.setAttribute('aria-expanded', 'true');
+      body.hidden = false;
+      renderMath(body);
+    }
+
+    function closeCard(card) {
+      if (!card) return;
+      const button = card.querySelector('.kp-toggle');
+      const body = card.querySelector('.kp-body');
+      if (!button || !body) return;
+      card.classList.remove('open');
+      if (card.dataset.pointId) state.open.delete(card.dataset.pointId);
+      button.setAttribute('aria-expanded', 'false');
+      body.hidden = true;
+    }
+
+    function toggleCard(card) {
+      if (!card) return;
+      const button = card.querySelector('.kp-toggle');
+      const isOpen = button?.getAttribute('aria-expanded') === 'true';
+      if (isOpen) closeCard(card);
+      else openCard(card);
+    }
+
+    function matchesFilter(point) {
+      const tr = I18N_POINTS[point.id] || {};
+      const pool = [
+        point.title, tr.title, point.summary, tr.summary, point.example, tr.example,
+        point.pitfall, tr.pitfall, point.kind, tr.kind,
+        ...(point.core || []).map(item => [item.label, I18N_LABELS[item.label] || '', item.tex].join(' ')),
+        ...(point.toolbox || []).map((item, index) => {
+          const en = I18N_TOOLBOX[index] || item;
+          return [item.name, item.when, item.result, en.name, en.when, en.result].join(' ');
+        })
+      ].filter(Boolean).join(' ').toLowerCase();
+
+      const textMatch = !state.query || pool.includes(state.query);
+      if (!textMatch) return false;
+      if (state.filter === 'bc') return Boolean(point.bc);
+      if (state.filter === 'frq') return Boolean(point.frq);
+      return true;
+    }
+
+    function applyFilters() {
+      let visibleCount = 0;
+      COURSE.forEach(unit => {
+        const unitEl = document.getElementById(unit.id);
+        if (!unitEl) return;
+        let unitVisible = 0;
+        unit.points.forEach(point => {
+          const card = document.getElementById(`point-${point.id}`);
+          if (!card) return;
+          const match = matchesFilter(point);
+          card.hidden = !match;
+          if (match) {
+            unitVisible += 1;
+            visibleCount += 1;
+          }
+        });
+        unitEl.hidden = unitVisible === 0;
+      });
+      els.resultCount.innerHTML = `${visibleCount} 个知识点 <span class="i18n-sep">/ topics</span>`;
+      els.empty.classList.toggle('show', visibleCount === 0);
+    }
+
+    function resetExpandAllLabel() {
+      if (!els.expandAll) return;
+      els.expandAll.innerHTML = tInline('展开全部', 'Expand All');
+      els.expandAll.setAttribute('aria-pressed', 'false');
+    }
+
+    function setFilter(filter) {
+      state.filter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.filter === filter));
+      });
+      applyFilters();
+      resetExpandAllLabel();
+    }
+
+    function scrollToPoint(id) {
+      const point = POINT_BY_ID.get(id);
+      if (!point) return;
+      const unitEl = document.getElementById(point.unit.id);
+      if (unitEl) unitEl.hidden = false;
+      setFilter('all');
+      state.query = '';
+      els.search.value = '';
+      applyFilters();
+      const card = document.getElementById(`point-${id}`);
+      openCard(card);
+      setTimeout(() => {
+        const target = document.getElementById(`point-${id}`);
+        target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target?.classList.add('pulse');
+        setTimeout(() => target?.classList.remove('pulse'), 1200);
+      }, 100);
+    }
+
+    function showToast(message) {
+      if (!els.toast) return;
+      els.toast.textContent = message;
+      els.toast.classList.add('show');
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => els.toast.classList.remove('show'), 2200);
+    }
+
+    function handleCheck(id, checked) {
+      if (checked) state.completed.add(id);
+      else state.completed.delete(id);
+      saveProgress();
+      updateProgress();
+      const card = document.getElementById(`point-${id}`);
+      if (card) card.classList.toggle('completed', checked);
+      showToast(tUi(checked ? 'toastDone' : 'toastUndone'));
+    }
+
+    function resetProgress() {
+      if (state.completed.size === 0) {
+        showToast(tUi('toastNoProgress'));
+        return;
+      }
+      const ok = window.confirm(tUi('resetConfirm'));
+      if (!ok) return;
+      state.completed.clear();
+      saveProgress();
+      updateProgress();
+      applyFilters();
+      showToast(tUi('toastReset'));
+    }
+
+    // Events
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => setFilter(btn.dataset.filter));
+    });
+
+    els.search?.addEventListener('input', event => {
+      state.query = event.target.value.trim().toLowerCase();
+      applyFilters();
+      resetExpandAllLabel();
+    });
+
+    els.units?.addEventListener('click', event => {
+      const toggle = event.target.closest('.kp-toggle');
+      if (toggle) {
+        const card = toggle.closest('.kp-card');
+        toggleCard(card);
+        return;
+      }
+
+      const unitExpand = event.target.closest('[data-unit-expand]');
+      if (unitExpand) {
+        const unit = document.getElementById(unitExpand.dataset.unitExpand);
+        unit?.querySelectorAll('.kp-card:not([hidden])').forEach(openCard);
+        return;
+      }
+
+      const unitCollapse = event.target.closest('[data-unit-collapse]');
+      if (unitCollapse) {
+        const unit = document.getElementById(unitCollapse.dataset.unitCollapse);
+        unit?.querySelectorAll('.kp-card').forEach(closeCard);
+      }
+    });
+
+    els.units?.addEventListener('change', event => {
+      const checkbox = event.target.closest('input[data-check-id]');
+      if (!checkbox) return;
+      handleCheck(checkbox.dataset.checkId, checkbox.checked);
+    });
+
+    els.courseGrid?.addEventListener('click', event => {
+      const card = event.target.closest('.course-card');
+      if (card) {
+        document.getElementById(card.dataset.target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    els.expandAll?.addEventListener('click', () => {
+      const cards = [...els.units.querySelectorAll('.kp-card:not([hidden])')];
+      const anyClosed = cards.some(card => card.querySelector('.kp-toggle')?.getAttribute('aria-expanded') !== 'true');
+      cards.forEach(card => anyClosed ? openCard(card) : closeCard(card));
+      els.expandAll.innerHTML = tInline(anyClosed ? '收起全部' : '展开全部', anyClosed ? 'Collapse All' : 'Expand All');
+      els.expandAll.setAttribute('aria-pressed', String(anyClosed));
+    });
+
+    els.nextBtn?.addEventListener('click', () => {
+      const next = ALL_POINTS.find(point => !state.completed.has(point.id));
+      if (next) scrollToPoint(next.id);
+      else showToast(tUi('toastAllDone'));
+    });
+
+    els.continueBtn?.addEventListener('click', () => {
+      const next = ALL_POINTS.find(point => !state.completed.has(point.id));
+      if (next) scrollToPoint(next.id);
+      else {
+        document.getElementById('syllabus')?.scrollIntoView({ behavior: 'smooth' });
+        showToast(tUi('toastReview'));
+      }
+    });
+
+    els.reset?.addEventListener('click', resetProgress);
+
+    els.toTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    window.addEventListener('scroll', () => {
+      els.toTop?.classList.toggle('show', window.scrollY > 720);
+    }, { passive: true });
+
+    window.addEventListener('load', () => {
+      renderMath();
+      if (window.katex) {
+        document.querySelectorAll('.math.math-raw').forEach(node => {
+          const tex = node.getAttribute('data-tex') || '';
+          try {
+            window.katex.render(tex, node, { displayMode: true, throwOnError: false, strict: false });
+            node.classList.remove('math-raw');
+          } catch (error) { /* keep raw TeX */ }
+        });
+      }
+    });
+
+    // Highlight active unit in sidebar
+    if ('IntersectionObserver' in window) {
+      const navObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          document.querySelectorAll('[data-nav-unit]').forEach(link => {
+            link.classList.toggle('active', link.dataset.navUnit === entry.target.id);
+          });
+        });
+      }, { rootMargin: '-120px 0px -65% 0px', threshold: 0 });
+      window.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.unit-section').forEach(unit => navObserver.observe(unit));
+      });
+    }
+
+    // Initial render
+    renderAll();
+    applyFilters();
+    resetExpandAllLabel();
+  </script>
+</body>
+</html>
